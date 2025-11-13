@@ -1,0 +1,182 @@
+﻿@model ResettlementSolution.Models.LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+    ViewData["Description"] = "Access your resettlement management account";
+}
+
+<div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-white to-purple-50 py-8 px-4 relative overflow-hidden">
+    <!-- Animated Background Elements -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute -top-40 -right-40 w-80 h-80 bg-blue-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob"></div>
+        <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-purple-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000"></div>
+        <div class="absolute top-40 left-40 w-80 h-80 bg-pink-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-4000"></div>
+    </div>
+
+    <div class="max-w-md w-full space-y-8 relative z-10">
+        <!-- Header -->
+        <div class="text-center">
+            <!-- Animated Logo -->
+            <div class="mx-auto w-24 h-24 bg-gradient-to-r from-blue-600 to-purple-600 rounded-3xl flex items-center justify-center shadow-2xl mb-6 transform hover:scale-110 transition-transform duration-500 floating">
+                <i class="fas fa-home text-white text-3xl"></i>
+            </div>
+
+            <h2 class="mt-6 text-4xl font-extrabold text-gray-900 animate-fade-in-up">
+                Welcome Back
+            </h2>
+            <p class="mt-2 text-lg text-gray-600 animate-fade-in-up animation-delay-200">
+                Sign in to your Resettlement Portal
+            </p>
+        </div>
+
+        <!-- Error Message -->
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div class="bg-red-50 border border-red-200 rounded-2xl p-4 animate-fade-in-up animation-delay-300">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-exclamation-circle text-red-500 text-xl"></i>
+                    <div>
+                        <p class="text-red-800 font-medium">Login failed!</p>
+                        <p class="text-red-700 text-sm">Please check your email and password.</p>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <!-- Login Form -->
+        <div class="bg-white/80 backdrop-blur-lg rounded-3xl shadow-2xl p-8 border border-white/20 animate-fade-in-up animation-delay-400">
+            <form class="space-y-6" method="post" asp-action="Login">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="ReturnUrl" />
+
+                <!-- Email Input -->
+                <div class="space-y-2">
+                    <label asp-for="Email" class="block text-sm font-medium text-gray-700">Email Address</label>
+                    <div class="relative group">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-envelope text-gray-400 group-focus-within:text-blue-500 transition-colors duration-300"></i>
+                        </div>
+                        <input asp-for="Email"
+                               type="email"
+                               autocomplete="email"
+                               required
+                               class="block w-full pl-10 pr-3 py-4 border border-gray-300 rounded-2xl bg-white/50 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300 placeholder-gray-400 shadow-sm group-hover:shadow-md"
+                               placeholder="Enter your email">
+                    </div>
+                    <span asp-validation-for="Email" class="text-red-500 text-sm"></span>
+                </div>
+
+                <!-- Password Input -->
+                <div class="space-y-2">
+                    <label asp-for="Password" class="block text-sm font-medium text-gray-700">Password</label>
+                    <div class="relative group">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-lock text-gray-400 group-focus-within:text-blue-500 transition-colors duration-300"></i>
+                        </div>
+                        <input asp-for="Password"
+                               type="password"
+                               autocomplete="current-password"
+                               required
+                               class="block w-full pl-10 pr-10 py-4 border border-gray-300 rounded-2xl bg-white/50 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300 placeholder-gray-400 shadow-sm group-hover:shadow-md"
+                               placeholder="Enter your password">
+                        <button type="button"
+                                class="absolute inset-y-0 right-0 pr-3 flex items-center password-toggle"
+                                onclick="togglePasswordVisibility()">
+                            <i class="fas fa-eye text-gray-400 hover:text-gray-600 transition-colors duration-300"></i>
+                        </button>
+                    </div>
+                    <span asp-validation-for="Password" class="text-red-500 text-sm"></span>
+                </div>
+
+                <!-- Remember Me & Forgot Password -->
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center group">
+                        <input asp-for="RememberMe"
+                               class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded transition-all duration-300 group-hover:scale-110">
+                        <label asp-for="RememberMe" class="ml-2 block text-sm text-gray-700 group-hover:text-gray-900 transition-colors">
+                            Remember me
+                        </label>
+                    </div>
+
+                    <a href="/Account/ForgotPassword" class="text-sm text-blue-600 hover:text-blue-500 transition-colors duration-300 font-medium transform hover:scale-105">
+                        Forgot password?
+                    </a>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit"
+                        class="group relative w-full flex justify-center py-4 px-4 border border-transparent text-sm font-medium rounded-2xl text-white bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
+                    <span class="absolute left-0 inset-y-0 flex items-center pl-3">
+                        <i class="fas fa-sign-in-alt text-blue-300 group-hover:text-white transition-colors duration-300"></i>
+                    </span>
+                    Sign in to your account
+                    <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform duration-300"></i>
+                </button>
+            </form>
+        </div>
+
+        
+        <!-- Additional Info -->
+        <div class="text-center animate-fade-in-up animation-delay-800">
+            <p class="text-sm text-gray-600">
+                Need help?
+                <a href="/Home/Contact" class="font-medium text-blue-600 hover:text-blue-500 transition-colors duration-300 transform hover:scale-105 inline-block">
+                    Contact support
+                </a>
+            </p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        // Password visibility toggle
+        function togglePasswordVisibility() {
+            const passwordInput = document.querySelector('input[name="Password"]');
+            const toggleIcon = document.querySelector('.password-toggle i');
+
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.className = 'fas fa-eye-slash text-gray-600';
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.className = 'fas fa-eye text-gray-400';
+            }
+        }
+
+        // Form submission animation
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const button = this.querySelector('button[type="submit"]');
+            const originalText = button.innerHTML;
+
+            button.disabled = true;
+            button.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Signing in...';
+
+            // Re-enable button after 3 seconds if still on page (failed submission)
+            setTimeout(() => {
+                if (button.disabled) {
+                    button.disabled = false;
+                    button.innerHTML = originalText;
+                }
+            }, 3000);
+        });
+
+        // Input focus effects
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.classList.add('ring-2', 'ring-blue-500');
+                this.parentElement.classList.add('scale-105');
+            });
+
+            input.addEventListener('blur', function() {
+                this.parentElement.classList.remove('ring-2', 'ring-blue-500');
+                this.parentElement.classList.remove('scale-105');
+            });
+        });
+
+        
+    </script>
+}
+
+<link rel="stylesheet" href="~/css/login.css" />

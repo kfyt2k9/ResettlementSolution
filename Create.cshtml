@@ -1,0 +1,220 @@
+﻿@model ResettlementSolution.Models.ProjectLandOwner
+@{
+    ViewData["Title"] = "Add New Land Owner";
+    var customFields = ViewBag.CustomFields as List<CustomField> ?? new List<CustomField>();
+}
+
+<div class="container mx-auto px-4 py-6">
+    <div class="max-w-6xl mx-auto">
+        <div class="bg-white shadow-lg rounded-lg overflow-hidden">
+            <div class="bg-blue-600 px-6 py-4">
+                <h1 class="text-xl font-bold text-white">Add New Land Owner</h1>
+            </div>
+
+            <div class="p-6">
+                <form asp-action="Create" method="post" class="space-y-6" id="landOwnerForm">
+                    <div asp-validation-summary="ModelOnly" class="text-red-600 text-sm"></div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- Personal Information -->
+                        <div class="space-y-6">
+                            <div class="bg-gray-50 rounded-lg p-4">
+                                <h3 class="text-lg font-medium text-gray-900 border-b pb-2">Personal Information</h3>
+
+                                <div class="mt-4 space-y-4">
+                                    <div>
+                                        <label asp-for="FullName" class="block text-sm font-medium text-gray-700">Full Name *</label>
+                                        <input asp-for="FullName" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500" />
+                                        <span asp-validation-for="FullName" class="text-red-600 text-xs"></span>
+                                    </div>
+
+                                    <div>
+                                        <label asp-for="FatherName" class="block text-sm font-medium text-gray-700">Father Name</label>
+                                        <input asp-for="FatherName" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500" />
+                                        <span asp-validation-for="FatherName" class="text-red-600 text-xs"></span>
+                                    </div>
+
+                                    <div>
+                                        <label asp-for="GovernmentId" class="block text-sm font-medium text-gray-700">Government ID</label>
+                                        <input asp-for="GovernmentId" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500" />
+                                        <span asp-validation-for="GovernmentId" class="text-red-600 text-xs"></span>
+                                    </div>
+
+                                    <div>
+                                        <label asp-for="ContactPhone" class="block text-sm font-medium text-gray-700">Contact Phone</label>
+                                        <input asp-for="ContactPhone" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500" />
+                                        <span asp-validation-for="ContactPhone" class="text-red-600 text-xs"></span>
+                                    </div>
+
+                                    <div>
+                                        <label asp-for="Address" class="block text-sm font-medium text-gray-700">Address</label>
+                                        <textarea asp-for="Address" rows="3" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500"></textarea>
+                                        <span asp-validation-for="Address" class="text-red-600 text-xs"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Land Information -->
+                            <div class="bg-gray-50 rounded-lg p-4">
+                                <h3 class="text-lg font-medium text-gray-900 border-b pb-2">Land Information</h3>
+
+                                <div class="mt-4 space-y-4">
+                                    <div>
+                                        <label asp-for="ProjectId" class="block text-sm font-medium text-gray-700">Project *</label>
+                                        <select asp-for="ProjectId" asp-items="ViewBag.ProjectId" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="">-- Select Project --</option>
+                                        </select>
+                                        <span asp-validation-for="ProjectId" class="text-red-600 text-xs"></span>
+                                    </div>
+
+                                    <div>
+                                        <label asp-for="LandArea" class="block text-sm font-medium text-gray-700">Land Area (Acres) *</label>
+                                        <input asp-for="LandArea" type="number" step="0.01" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500" />
+                                        <span asp-validation-for="LandArea" class="text-red-600 text-xs"></span>
+                                    </div>
+
+                                    <div>
+                                        <label asp-for="LandLocation" class="block text-sm font-medium text-gray-700">Land Location *</label>
+                                        <textarea asp-for="LandLocation" rows="2" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500"></textarea>
+                                        <span asp-validation-for="LandLocation" class="text-red-600 text-xs"></span>
+                                    </div>
+
+                                    <div>
+                                        <label asp-for="LandType" class="block text-sm font-medium text-gray-700">Land Type</label>
+                                        <select asp-for="LandType" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="Agricultural">Agricultural</option>
+                                            <option value="Residential">Residential</option>
+                                            <option value="Commercial">Commercial</option>
+                                            <option value="Industrial">Industrial</option>
+                                        </select>
+                                        <span asp-validation-for="LandType" class="text-red-600 text-xs"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Payment Information & Custom Fields -->
+                        <div class="space-y-6">
+                            <!-- Payment Information -->
+                            <div class="bg-gray-50 rounded-lg p-4">
+                                <h3 class="text-lg font-medium text-gray-900 border-b pb-2">Payment Information</h3>
+
+                                <div class="mt-4 space-y-4">
+                                    <div>
+                                        <label asp-for="LandValue" class="block text-sm font-medium text-gray-700">Land Value (PKR)</label>
+                                        <input asp-for="LandValue" type="number" step="0.01" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500" id="LandValue" />
+                                        <span asp-validation-for="LandValue" class="text-red-600 text-xs"></span>
+                                    </div>
+
+                                    <div>
+                                        <label asp-for="PaidAmount" class="block text-sm font-medium text-gray-700">Paid Amount (PKR)</label>
+                                        <input asp-for="PaidAmount" type="number" step="0.01" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500" id="PaidAmount" />
+                                        <span asp-validation-for="PaidAmount" class="text-red-600 text-xs"></span>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700">Remaining Amount (PKR)</label>
+                                        <input type="text" id="RemainingAmount" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 bg-gray-100" readonly value="0.00" />
+                                    </div>
+
+                                    <div>
+                                        <label asp-for="PaymentStatusId" class="block text-sm font-medium text-gray-700">Payment Status</label>
+                                        <select asp-for="PaymentStatusId" asp-items="ViewBag.PaymentStatusId" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="">-- Select Status --</option>
+                                        </select>
+                                        <span asp-validation-for="PaymentStatusId" class="text-red-600 text-xs"></span>
+                                    </div>
+
+                                    <div>
+                                        <label asp-for="Remarks" class="block text-sm font-medium text-gray-700">Remarks</label>
+                                        <textarea asp-for="Remarks" rows="2" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500"></textarea>
+                                        <span asp-validation-for="Remarks" class="text-red-600 text-xs"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Custom Fields Section -->
+                            @if (customFields.Any())
+                            {
+                                <div class="bg-gray-50 rounded-lg p-4">
+                                    <div class="flex justify-between items-center mb-4">
+                                        <h3 class="text-lg font-medium text-gray-900">Additional Information</h3>
+                                        <span class="text-sm text-gray-500">Custom Fields</span>
+                                    </div>
+
+                                    <div class="space-y-4">
+                                        @foreach (var field in customFields)
+                                        {
+                                            <div>
+                                                <label class="block text-sm font-medium text-gray-700">
+                                                    @field.FieldName
+                                                    @if (field.FieldType == "Dropdown" && !string.IsNullOrEmpty(field.DropdownOptions))
+                                                    {
+                                                        <select name="customFieldValues[@field.CustomFieldId]" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                                                            <option value="">-- Select @field.FieldName --</option>
+                                                            @foreach (var option in field.DropdownOptions.Split(','))
+                                                            {
+                                                                <option value="@option.Trim()">@option.Trim()</option>
+                                                            }
+                                                        </select>
+                                                    }
+                                                    else if (field.FieldType == "Number")
+                                                    {
+                                                        <input type="number" name="customFieldValues[@field.CustomFieldId]" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500" />
+                                                    }
+                                                    else if (field.FieldType == "Date")
+                                                    {
+                                                        <input type="date" name="customFieldValues[@field.CustomFieldId]" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <input type="text" name="customFieldValues[@field.CustomFieldId]" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500" />
+                                                    }
+                                                </label>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end space-x-3 pt-6 border-t">
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium transition-colors duration-200">
+                            Create Land Owner
+                        </button>
+                        <a asp-action="Index" class="bg-gray-300 hover:bg-gray-400 text-gray-800 px-6 py-2 rounded-lg font-medium transition-colors duration-200">
+                            Back to List
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Calculate remaining amount
+            function calculateRemainingAmount() {
+                const landValue = parseFloat(document.getElementById('LandValue').value) || 0;
+                const paidAmount = parseFloat(document.getElementById('PaidAmount').value) || 0;
+                const remainingAmount = landValue - paidAmount;
+
+                document.getElementById('RemainingAmount').value = remainingAmount.toFixed(2);
+            }
+
+            // Auto-calculate when values change
+            document.getElementById('LandValue').addEventListener('input', calculateRemainingAmount);
+            document.getElementById('PaidAmount').addEventListener('input', calculateRemainingAmount);
+
+            // Initial calculation
+            calculateRemainingAmount();
+        });
+    </script>
+}

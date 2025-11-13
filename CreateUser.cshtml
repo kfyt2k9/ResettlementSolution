@@ -1,0 +1,66 @@
+﻿@model ResettlementSolution.Models.CreateUserViewModel
+
+@{
+    ViewData["Title"] = "Create New User";
+}
+
+<div class="container mx-auto px-4 py-6 max-w-2xl">
+    <h1 class="text-2xl font-bold mb-6">Create New User</h1>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+            <strong class="font-bold">Error!</strong>
+            <span class="block sm:inline">Please fix the errors below.</span>
+        </div>
+    }
+
+    <div class="bg-white shadow-md rounded-lg p-6">
+        <form asp-action="CreateUser" method="post">
+            @Html.AntiForgeryToken()
+
+            <div class="mb-4">
+                <label asp-for="DisplayName" class="block text-gray-700 text-sm font-bold mb-2">Display Name *</label>
+                <input asp-for="DisplayName" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" />
+                <span asp-validation-for="DisplayName" class="text-red-500 text-xs italic"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Email" class="block text-gray-700 text-sm font-bold mb-2">Email Address *</label>
+                <input asp-for="Email" type="email" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" />
+                <span asp-validation-for="Email" class="text-red-500 text-xs italic"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Password" class="block text-gray-700 text-sm font-bold mb-2">Password *</label>
+                <input asp-for="Password" type="password" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" />
+                <span asp-validation-for="Password" class="text-red-500 text-xs italic"></span>
+                <p class="text-gray-600 text-xs mt-1">Password must be at least 6 characters with uppercase, lowercase, and digit.</p>
+            </div>
+
+            <div class="mb-6">
+                <label asp-for="ConfirmPassword" class="block text-gray-700 text-sm font-bold mb-2">Confirm Password *</label>
+                <input asp-for="ConfirmPassword" type="password" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" />
+                <span asp-validation-for="ConfirmPassword" class="text-red-500 text-xs italic"></span>
+            </div>
+
+            <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+                <h4 class="text-blue-800 font-semibold">Note</h4>
+                <p class="text-blue-700 text-sm">New users will be automatically assigned the "Viewer" role with read-only access.</p>
+            </div>
+
+            <div class="flex items-center justify-between">
+                <a href="/Account/UserManagement" class="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                    Cancel
+                </a>
+                <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                    Create User
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

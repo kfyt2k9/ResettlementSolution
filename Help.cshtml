@@ -1,0 +1,249 @@
+﻿@{
+    ViewData["Title"] = "Help Center";
+}
+
+<div class="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50 py-12">
+    <div class="container mx-auto px-4">
+        <!-- Header -->
+        <div class="text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Help Center</h1>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                Find answers to common questions and learn how to use the Resettlement Solutions platform effectively.
+            </p>
+        </div>
+
+        <div class="max-w-6xl mx-auto">
+            <!-- Quick Help Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <a href="#getting-started" class="dashboard-card text-center p-6 hover:transform hover:scale-105 transition-all duration-300 group">
+                    <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-200">
+                        <i class="fas fa-play-circle text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Getting Started</h3>
+                    <p class="text-gray-600 text-sm">New to the platform? Start here</p>
+                </a>
+
+                <a href="#projects" class="dashboard-card text-center p-6 hover:transform hover:scale-105 transition-all duration-300 group">
+                    <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:bg-green-200">
+                        <i class="fas fa-project-diagram text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Project Management</h3>
+                    <p class="text-gray-600 text-sm">Managing projects and communities</p>
+                </a>
+
+                <a href="#payments" class="dashboard-card text-center p-6 hover:transform hover:scale-105 transition-all duration-300 group">
+                    <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:bg-purple-200">
+                        <i class="fas fa-money-bill-wave text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Payments</h3>
+                    <p class="text-gray-600 text-sm">Payment processing and tracking</p>
+                </a>
+            </div>
+
+            <!-- FAQ Sections -->
+            <div class="space-y-8">
+                <!-- Getting Started -->
+                <section id="getting-started" class="dashboard-card p-8">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                        <i class="fas fa-play-circle text-blue-600 text-2xl mr-3"></i>
+                        Getting Started
+                    </h2>
+
+                    <div class="space-y-6">
+                        <div class="faq-item">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">How do I create an account?</h3>
+                            <p class="text-gray-600">
+                                Accounts are created by administrators. If you need access to the system,
+                                please contact your project administrator or system administrator to create an account for you.
+                            </p>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">What are the different user roles?</h3>
+                            <p class="text-gray-600">
+                                <strong>Admin:</strong> Full system access including user management<br>
+                                <strong>Viewer:</strong> Read-only access to view projects and reports<br>
+                                <strong>Data Entry:</strong> Can add and edit project data (if implemented)
+                            </p>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">How do I navigate the dashboard?</h3>
+                            <p class="text-gray-600">
+                                The dashboard provides an overview of all projects, payments, and statistics.
+                                Use the navigation menu to access specific sections like Projects, Payments,
+                                and Reports.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Project Management -->
+                <section id="projects" class="dashboard-card p-8">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                        <i class="fas fa-project-diagram text-green-600 text-2xl mr-3"></i>
+                        Project Management
+                    </h2>
+
+                    <div class="space-y-6">
+                        <div class="faq-item">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">How do I create a new project?</h3>
+                            <p class="text-gray-600">
+                                Only Admin users can create projects. Go to the Projects page and click "Create New Project".
+                                Fill in the project details including name, code, location, and description.
+                            </p>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">How do I add communities to a project?</h3>
+                            <p class="text-gray-600">
+                                After creating a project, you can add communities through the project details page.
+                                Each community can then have multiple affected people associated with it.
+                            </p>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">What is the difference between communities and affected people?</h3>
+                            <p class="text-gray-600">
+                                <strong>Communities:</strong> Represent groups or villages affected by the project<br>
+                                <strong>Affected People:</strong> Individual persons within those communities who require compensation
+                            </p>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">How do I manage land owners?</h3>
+                            <p class="text-gray-600">
+                                Land owners are managed separately from affected people. Use the "Land Owners" section
+                                in the navigation to add and manage property owners for land acquisition.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Payments -->
+                <section id="payments" class="dashboard-card p-8">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                        <i class="fas fa-money-bill-wave text-purple-600 text-2xl mr-3"></i>
+                        Payment Management
+                    </h2>
+
+                    <div class="space-y-6">
+                        <div class="faq-item">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">How do I set up allowance types?</h3>
+                            <p class="text-gray-600">
+                                Allowance types are configured at the project level. In the project settings,
+                                you can define different types of allowances (e.g., relocation, compensation)
+                                with their default amounts.
+                            </p>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">How do I process payments?</h3>
+                            <p class="text-gray-600">
+                                Navigate to the Payments section, select the affected person or land owner,
+                                choose the payment type, enter the amount, and update the payment status
+                                (Pending, Approved, Paid, etc.).
+                            </p>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">What payment statuses are available?</h3>
+                            <p class="text-gray-600">
+                                <strong>Pending:</strong> Payment is awaiting processing<br>
+                                <strong>Approved:</strong> Payment has been approved<br>
+                                <strong>Paid:</strong> Payment has been disbursed<br>
+                                <strong>Rejected:</strong> Payment was rejected<br>
+                                <strong>Held:</strong> Payment is on hold
+                            </p>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">How do I track payment progress?</h3>
+                            <p class="text-gray-600">
+                                Use the Dashboard to see overall payment statistics or check individual project
+                                pages for detailed payment progress. The system provides real-time tracking of
+                                all payment activities.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Data Management -->
+                <section class="dashboard-card p-8">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                        <i class="fas fa-database text-orange-600 text-2xl mr-3"></i>
+                        Data Management & Reports
+                    </h2>
+
+                    <div class="space-y-6">
+                        <div class="faq-item">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">How do I import data?</h3>
+                            <p class="text-gray-600">
+                                Use the Import feature to bulk upload project data, affected people, or payment information.
+                                The system supports Excel/CSV formats with predefined templates.
+                            </p>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">What reports are available?</h3>
+                            <p class="text-gray-600">
+                                The system provides comprehensive reports including:<br>
+                                • Project summary reports<br>
+                                • Payment status reports<br>
+                                • Land acquisition reports<br>
+                                • Compliance documentation<br>
+                                • Audit trails
+                            </p>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">How do I export data?</h3>
+                            <p class="text-gray-600">
+                                Most pages include export functionality. Look for the export button on project pages,
+                                payment lists, and report sections. Data can be exported in Excel or PDF format.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Still Need Help Section -->
+            <div class="mt-12 text-center">
+                <div class="dashboard-card p-8 max-w-2xl mx-auto">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">Still Need Help?</h2>
+                    <p class="text-gray-600 mb-6">
+                        Can't find what you're looking for? Our support team is here to help you.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a asp-controller="Home" asp-action="Contact" class="btn-enhanced">
+                            <i class="fas fa-envelope mr-2"></i>
+                            Contact Support
+                        </a>
+                        <a href="https://wa.me/923002107937" target="_blank" class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-xl font-semibold transition-all duration-300">
+                            <i class="fab fa-whatsapp mr-2"></i>
+                            WhatsApp Chat
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .faq-item {
+        padding: 16px;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+    }
+
+        .faq-item:hover {
+            background: #f8fafc;
+            transform: translateX(5px);
+        }
+
+        .faq-item h3 {
+            border-left: 4px solid #3b82f6;
+            padding-left: 12px;
+        }
+</style>

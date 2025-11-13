@@ -1,0 +1,55 @@
+﻿@model ResettlementSolution.Models.EditUserViewModel
+
+@{
+    ViewData["Title"] = "Edit User";
+}
+
+<div class="container mx-auto px-4 py-6 max-w-2xl">
+    <h1 class="text-2xl font-bold mb-6">Edit User</h1>
+
+    <div class="bg-white shadow-md rounded-lg p-6">
+        <form asp-action="EditUser" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Id" />
+
+            <div class="mb-4">
+                <label asp-for="DisplayName" class="block text-gray-700 text-sm font-bold mb-2">Display Name *</label>
+                <input asp-for="DisplayName" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" />
+                <span asp-validation-for="DisplayName" class="text-red-500 text-xs italic"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Email" class="block text-gray-700 text-sm font-bold mb-2">Email Address *</label>
+                <input asp-for="Email" type="email" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" />
+                <span asp-validation-for="Email" class="text-red-500 text-xs italic"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="NewPassword" class="block text-gray-700 text-sm font-bold mb-2">New Password (leave empty to keep current)</label>
+                <input asp-for="NewPassword" type="password" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" />
+                <span asp-validation-for="NewPassword" class="text-red-500 text-xs italic"></span>
+            </div>
+
+            <div class="mb-6">
+                <label class="flex items-center">
+                    <input asp-for="IsActive" type="checkbox" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500" />
+                    <span class="ml-2 text-gray-700">Active User</span>
+                </label>
+                <span asp-validation-for="IsActive" class="text-red-500 text-xs italic"></span>
+            </div>
+
+            <div class="flex items-center justify-between">
+                <a href="/Account/UserManagement" class="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                    Cancel
+                </a>
+                <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                    Update User
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

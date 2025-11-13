@@ -1,0 +1,170 @@
+﻿@model List<ResettlementSolution.Models.CombinedProfileResult>
+@{
+    ViewData["Title"] = "Search Results";
+}
+
+<div class="min-h-screen bg-gray-50 py-8">
+    <div class="container mx-auto px-4 max-w-6xl">
+        <!-- Header -->
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-800">Search Results</h1>
+                <p class="text-gray-600 mt-2">Found @Model.Count results</p>
+            </div>
+            <div class="flex space-x-3">
+                <a href="@Url.Action("Index")"
+                   class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                    Back to Search
+                </a>
+                <form asp-action="ExportSearchResults" method="post" class="inline">
+                    <input type="hidden" name="SearchTerm" value="@ViewBag.SearchTerm" />
+                    <input type="hidden" name="SearchType" value="@ViewBag.SearchType" />
+                    <input type="hidden" name="ProjectId" value="@ViewBag.ProjectId" />
+                    <input type="hidden" name="ProfileType" value="@ViewBag.ProfileType" />
+                    <button type="submit"
+                            class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors duration-200">
+                        Export to CSV
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        @if (Model.Any())
+        {
+            <div class="grid gap-6">
+                @foreach (var profile in Model)
+                {
+                    <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-all duration-300">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+                            <!-- Profile Info -->
+                            <div class="flex-1">
+                                <div class="flex items-start space-x-4">
+                                    <!-- Avatar with Type Badge -->
+                                    <div class="relative">
+                                        <div class="w-16 h-16 bg-gradient-to-br @(profile.ProfileType == "LandOwner" ? "from-green-500 to-green-600" : "from-blue-500 to-blue-600") rounded-full flex items-center justify-center text-white font-semibold text-lg">
+                                            @profile.FullName.Split(' ').Select(n => n[0]).Take(2).Aggregate("", (a, b) => a + b)
+                                        </div>
+                                        <div class="absolute -bottom-2 -right-2 @(profile.ProfileType == "LandOwner" ? "bg-green-500" : "bg-blue-500") text-white rounded-full px-2 py-1 text-xs font-semibold shadow-lg">
+                                            @if (profile.ProfileType == "LandOwner")
+                                            {
+                                                <span>🏡 Land Owner</span>
+                                            }
+                                            else
+                                            {
+                                                <span>👤 Affected Person</span>
+                                            }
+                                        </div>
+                                    </div>
+
+                                    <!-- Details -->
+                                    <div class="flex-1">
+                                        <h3 class="text-xl font-semibold text-gray-800 mb-1">@profile.FullName</h3>
+                                        <p class="text-gray-600 mb-3">@profile.FatherName</p>
+
+                                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-sm text-gray-600">
+                                            <div>
+                                                <span class="font-medium">CNIC:</span>
+                                                @(profile.GovernmentId ?? "N/A")
+                                            </div>
+                                            <div>
+                                                <span class="font-medium">Contact:</span>
+                                                @(profile.ContactPhone ?? "N/A")
+                                            </div>
+                                            <div>
+                                                <span class="font-medium">Project:</span>
+                                                @profile.Project?.Name
+                                            </div>
+                                            @if (profile.ProfileType == "AffectedPerson")
+                                            {
+                                                <div>
+                                                    <span class="font-medium">Community:</span>
+                                                    @profile.Community?.Name
+                                                </div>
+                                                <div>
+                                                    <span class="font-medium">Gender:</span>
+                                                    @(profile.Gender ?? "N/A")
+                                                </div>
+                                                <div>
+                                                    <span class="font-medium">Status:</span>
+                                                    <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium @(profile.IsDeceased ? "bg-red-100 text-red-800" : "bg-green-100 text-green-800")">
+                                                        @(profile.IsDeceased ? "Deceased" : "Active")
+                                                    </span>
+                                                </div>
+                                            }
+                                            <div>
+                                                <span class="font-medium">Land Area:</span>
+                                                @(profile.LandArea?.ToString("F2") ?? "N/A") Acres
+                                            </div>
+                                            <div>
+                                                <span class="font-medium">Khasra No.:</span>
+                                                @profile.KhasraNo
+                                            </div>
+                                            @if (profile.ProfileType == "LandOwner")
+                                            {
+                                                <div>
+                                                    <span class="font-medium">Land Value:</span>
+                                                    Rs. @(profile.LandValue?.ToString("N0") ?? "N/A")
+                                                </div>
+                                                <div>
+                                                    <span class="font-medium">Payment Status:</span>
+                                                    <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium
+                                                                                @(profile.PaymentStatus?.Name == "Paid" ? "bg-green-100 text-green-800" :
+                                                                                                                                profile.PaymentStatus?.Name == "Pending" ? "bg-yellow-100 text-yellow-800" :
+                                                                                                                                "bg-red-100 text-red-800")">
+                                            @profile.PaymentStatus?.Name
+                                        </span>
+                                    </div>
+                                                                        }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Actions -->
+                            <div class="mt-4 md:mt-0 flex space-x-3">
+                                @if (profile.ProfileType == "AffectedPerson")
+                                {
+                                    <a href="@Url.Action("ViewProfile", new { id = profile.Id })"
+                                       class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-200 font-medium">
+                                        View Profile
+                                    </a>
+                                    <a href="@Url.Action("DownloadProfilePdf", new { id = profile.Id })"
+                                       class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                                        Download PDF
+                                    </a>
+                                }
+                                else
+                                {
+                                    <a href="@Url.Action("ViewLandOwnerProfile", new { id = profile.Id })"
+                                       class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors duration-200 font-medium">
+                                        View Profile
+                                    </a>
+                                    <a href="@Url.Action("DownloadLandOwnerProfilePdf", new { id = profile.Id })"
+                                       class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                                        Download PDF
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="bg-white rounded-xl shadow-lg p-12 text-center">
+                <div class="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg class="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-2">No Results Found</h3>
+                <p class="text-gray-600 mb-6">Try adjusting your search criteria or browse all profiles.</p>
+                <a href="@Url.Action("Index")"
+                   class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-200 font-medium">
+                    Back to Search
+                </a>
+            </div>
+        }
+    </div>
+</div>

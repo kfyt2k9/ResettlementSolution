@@ -1,0 +1,211 @@
+﻿@model ResettlementSolution.Models.ReportData
+@{
+    ViewData["Title"] = "Report Preview";
+}
+
+<div class="container mx-auto px-4 py-6">
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold">Report Preview</h1>
+        <div class="flex space-x-2">
+            <button onclick="window.print()" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+                Print Report
+            </button>
+            <a href="@Url.Action("Index", "Reports")" class="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded">
+                Back to Reports
+            </a>
+        </div>
+    </div>
+
+    <!-- Report Content (Print-friendly) -->
+    <div id="report-content" class="bg-white shadow-lg rounded-lg p-6">
+        <!-- Header -->
+        <div class="text-center border-b-2 border-gray-300 pb-4 mb-6">
+            <h1 class="text-3xl font-bold text-gray-800">Comprehensive Affected People Report</h1>
+            <p class="text-gray-600 mt-2">Generated on: @DateTime.Now.ToString("MMMM dd, yyyy 'at' hh:mm tt")</p>
+        </div>
+
+        <!-- Statistics -->
+        <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-6">
+            <h2 class="text-xl font-semibold text-blue-800 mb-3">Summary Statistics</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-blue-600">@Model.Statistics.TotalPeople</div>
+                    <div class="text-sm text-blue-800">Total People</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-green-600">@Model.Statistics.TotalCommunities</div>
+                    <div class="text-sm text-green-800">Communities</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-purple-600">@Model.Statistics.TotalAllowanceAmount.ToString("C")</div>
+                    <div class="text-sm text-purple-800">Total Allowances</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-orange-600">@Model.Statistics.PaidAmount.ToString("C")</div>
+                    <div class="text-sm text-orange-800">Paid Amount</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Community Breakdown -->
+        @if (Model.CommunityBreakdown.Any())
+        {
+            <div class="mb-6">
+                <h2 class="text-xl font-semibold text-gray-800 mb-3">Community Breakdown</h2>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full bg-white border border-gray-200">
+                        <thead class="bg-gray-100">
+                            <tr>
+                                <th class="py-2 px-4 border-b text-left font-semibold">Community</th>
+                                <th class="py-2 px-4 border-b text-center font-semibold">People</th>
+                                <th class="py-2 px-4 border-b text-right font-semibold">Total Allowances</th>
+                                <th class="py-2 px-4 border-b text-right font-semibold">Avg Land Area</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var community in Model.CommunityBreakdown)
+                            {
+                                <tr class="hover:bg-gray-50">
+                                    <td class="py-2 px-4 border-b">@community.CommunityName</td>
+                                    <td class="py-2 px-4 border-b text-center">@community.PeopleCount</td>
+                                    <td class="py-2 px-4 border-b text-right">@community.TotalAllowances.ToString("C")</td>
+                                    <td class="py-2 px-4 border-b text-right">@community.AverageLandArea.ToString("F2") Acres</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+
+        <!-- Detailed People List -->
+        <div>
+            <h2 class="text-xl font-semibold text-gray-800 mb-3">Detailed People List</h2>
+            <div class="overflow-x-auto">
+                <table class="min-w-full bg-white border border-gray-200">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="py-2 px-4 border-b text-left font-semibold">Name</th>
+                            <th class="py-2 px-4 border-b text-left font-semibold">Father Name</th>
+                            <th class="py-2 px-4 border-b text-left font-semibold">CNIC</th>
+                            <th class="py-2 px-4 border-b text-left font-semibold">Community</th>
+                            <th class="py-2 px-4 border-b text-right font-semibold">Land Area</th>
+                            <th class="py-2 px-4 border-b text-right font-semibold">Allowances</th>
+                            <th class="py-2 px-4 border-b text-center font-semibold">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var person in Model.AffectedPeople)
+                        {
+                            // Use the computed properties from your AffectedPerson model
+                            var totalAllowances = person.TotalAllowances;
+                            var paidAmount = person.PaidAmount;
+
+                            string status, statusColor;
+                            if (paidAmount == totalAllowances && totalAllowances > 0)
+                            {
+                                status = "Fully Paid";
+                                statusColor = "bg-green-100 text-green-800";
+                            }
+                            else if (paidAmount > 0)
+                            {
+                                status = "Partially Paid";
+                                statusColor = "bg-yellow-100 text-yellow-800";
+                            }
+                            else
+                            {
+                                status = "Pending";
+                                statusColor = "bg-red-100 text-red-800";
+                            }
+
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-2 px-4 border-b">@person.FullName</td>
+                                <td class="py-2 px-4 border-b">@(person.FatherName ?? "N/A")</td>
+                                <td class="py-2 px-4 border-b">@(person.GovernmentId ?? "N/A")</td>
+                                <td class="py-2 px-4 border-b">@person.Community?.Name</td>
+                                <td class="py-2 px-4 border-b text-right">@(person.LandArea?.ToString("F2") ?? "N/A") Acres</td>
+                                <td class="py-2 px-4 border-b text-right">@totalAllowances.ToString("C")</td>
+                                <td class="py-2 px-4 border-b text-center">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium @statusColor">
+                                        @status
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="mt-8 pt-4 border-t border-gray-300 text-center text-gray-600">
+            <p>Report generated by Resettlement Solution System</p>
+            <p class="text-sm">Page generated on: @DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")</p>
+        </div>
+    </div>
+</div>
+
+<style>
+    @@media print {
+        .container {
+            margin: 0 !important;
+            padding: 0 !important;
+            max-width: none !important;
+        }
+
+        .bg-blue-50 {
+            background-color: #eff6ff !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        .bg-gray-100 {
+            background-color: #f3f4f6 !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        .bg-green-100, .bg-yellow-100, .bg-red-100 {
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        button, .flex.justify-between {
+            display: none !important;
+        }
+
+        #report-content {
+            box-shadow: none !important;
+            border: none !important;
+            padding: 0 !important;
+        }
+
+        .shadow-lg {
+            box-shadow: none !important;
+        }
+
+        .rounded-lg {
+            border-radius: 0 !important;
+        }
+        /* Ensure table borders print correctly */
+        table, th, td {
+            border: 1px solid #d1d5db !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+        /* Improve text readability */
+        body {
+            font-size: 12pt !important;
+            line-height: 1.4 !important;
+        }
+
+        h1, h2, h3 {
+            color: #000 !important;
+        }
+    }
+
+    /* Additional print-specific styles */
+    @@page {
+        margin: 1cm;
+    }
+</style>

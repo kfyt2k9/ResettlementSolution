@@ -1,0 +1,346 @@
+﻿@model ResettlementSolution.Models.ProjectLandOwner
+@{
+    ViewData["Title"] = $"{Model.FullName} - Land Owner Profile";
+}
+
+<div class="min-h-screen bg-gradient-to-br from-green-50 to-teal-100 py-8">
+    <div class="container mx-auto px-4 max-w-6xl">
+
+        <!-- Header Section -->
+        <div class="bg-white rounded-2xl shadow-2xl p-8 mb-8">
+            <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between">
+                <!-- Land Owner Info -->
+                <div class="flex items-start space-x-6 flex-1">
+                    <!-- Profile Avatar -->
+                    <div class="relative">
+                        <div class="w-24 h-24 bg-gradient-to-br from-green-500 to-teal-600 rounded-2xl flex items-center justify-center text-white font-bold text-2xl shadow-lg">
+                            @Model.FullName.Split(' ').Select(n => n[0]).Take(2).Aggregate("", (a, b) => a + b)
+                        </div>
+                        <div class="absolute -bottom-2 -right-2 bg-green-500 text-white rounded-full px-2 py-1 text-xs font-semibold shadow-lg">
+                            🏡 Land Owner
+                        </div>
+                    </div>
+
+                    <!-- Personal Details -->
+                    <div class="flex-1">
+                        <h1 class="text-3xl font-bold text-gray-800 mb-2">@Model.FullName</h1>
+                        <p class="text-gray-600 mb-4">@Model.FatherName</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
+                                    <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">CNIC</p>
+                                    <p class="font-semibold text-gray-800">@(Model.GovernmentId ?? "N/A")</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center space-x-2">
+                                <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                                    <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Project</p>
+                                    <p class="font-semibold text-gray-800">@Model.Project?.Name</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center space-x-2">
+                                <div class="w-8 h-8 bg-orange-100 rounded-lg flex items-center justify-center">
+                                    <svg class="w-4 h-4 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5v-4m0 4h-4m4 0l-5-5"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Land Area</p>
+                                    <p class="font-semibold text-gray-800">@Model.LandArea.ToString("F2") Acres</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center space-x-2">
+                                <div class="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center">
+                                    <svg class="w-4 h-4 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Payment Status</p>
+                                    <p class="font-semibold text-gray-800">@Model.PaymentStatus?.Name</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex space-x-3 mt-6 lg:mt-0 lg:ml-6">
+                    <a href="@Url.Action("DownloadLandOwnerProfilePdf", new { id = Model.LandOwnerId })"
+                       class="flex items-center space-x-2 bg-gradient-to-r from-green-600 to-green-700 text-white px-6 py-3 rounded-xl hover:from-green-700 hover:to-green-800 transition-all duration-200 shadow-lg hover:shadow-xl">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        <span>Download PDF</span>
+                    </a>
+                    <a href="@Url.Action("Index")"
+                       class="flex items-center space-x-2 border border-gray-300 text-gray-700 px-6 py-3 rounded-xl hover:bg-gray-50 transition-all duration-200">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                        </svg>
+                        <span>Back to Search</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Stats Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-white rounded-2xl shadow-lg p-6 text-center hover:shadow-xl transition-all duration-300">
+                <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mx-auto mb-3">
+                    <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+                    </svg>
+                </div>
+                <p class="text-sm text-gray-500 mb-1">Land Value</p>
+                <p class="text-2xl font-bold text-gray-800">Rs. @Model.LandValue.ToString("N0")</p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-lg p-6 text-center hover:shadow-xl transition-all duration-300">
+                <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mx-auto mb-3">
+                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <p class="text-sm text-gray-500 mb-1">Amount Paid</p>
+                <p class="text-2xl font-bold text-blue-600">Rs. @Model.PaidAmount.ToString("N0")</p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-lg p-6 text-center hover:shadow-xl transition-all duration-300">
+                <div class="w-12 h-12 bg-yellow-100 rounded-xl flex items-center justify-center mx-auto mb-3">
+                    <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <p class="text-sm text-gray-500 mb-1">Remaining Amount</p>
+                <p class="text-2xl font-bold text-yellow-600">Rs. @Model.RemainingAmount.ToString("N0")</p>
+            </div>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="bg-white rounded-2xl shadow-lg mb-8">
+            <div class="border-b border-gray-200">
+                <nav class="flex space-x-8 px-8" aria-label="Tabs">
+                    <button id="personal-tab" class="tab-button border-b-2 border-green-500 text-green-600 py-4 px-1 text-sm font-medium" data-tab="personal">
+                        Personal Information
+                    </button>
+                    <button id="land-tab" class="tab-button border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 py-4 px-1 text-sm font-medium" data-tab="land">
+                        Land Details
+                    </button>
+                    <button id="payment-tab" class="tab-button border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 py-4 px-1 text-sm font-medium" data-tab="payment">
+                        Payment Information
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="p-8">
+                <!-- Personal Information Tab -->
+                <div id="personal-content" class="tab-content active">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="space-y-6">
+                            <h3 class="text-xl font-semibold text-gray-800 mb-4">Basic Information</h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between border-b border-gray-100 pb-3">
+                                    <span class="text-gray-600">Full Name</span>
+                                    <span class="font-semibold text-gray-800">@Model.FullName</span>
+                                </div>
+                                <div class="flex justify-between border-b border-gray-100 pb-3">
+                                    <span class="text-gray-600">Father Name</span>
+                                    <span class="font-semibold text-gray-800">@(Model.FatherName ?? "N/A")</span>
+                                </div>
+                                <div class="flex justify-between border-b border-gray-100 pb-3">
+                                    <span class="text-gray-600">CNIC</span>
+                                    <span class="font-semibold text-gray-800">@(Model.GovernmentId ?? "N/A")</span>
+                                </div>
+                                <div class="flex justify-between border-b border-gray-100 pb-3">
+                                    <span class="text-gray-600">Contact Phone</span>
+                                    <span class="font-semibold text-gray-800">@(Model.ContactPhone ?? "N/A")</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-6">
+                            <h3 class="text-xl font-semibold text-gray-800 mb-4">Contact Information</h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between border-b border-gray-100 pb-3">
+                                    <span class="text-gray-600">Address</span>
+                                    <span class="font-semibold text-gray-800 text-right max-w-xs">@(Model.Address ?? "N/A")</span>
+                                </div>
+                                <div class="flex justify-between border-b border-gray-100 pb-3">
+                                    <span class="text-gray-600">Project</span>
+                                    <span class="font-semibold text-gray-800">@Model.Project?.Name</span>
+                                </div>
+                                <div class="flex justify-between border-b border-gray-100 pb-3">
+                                    <span class="text-gray-600">Registration Date</span>
+                                    <span class="font-semibold text-gray-800">@Model.CreatedAt.ToString("MMMM dd, yyyy")</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Land Details Tab -->
+                <div id="land-content" class="tab-content hidden">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="space-y-6">
+                            <h3 class="text-xl font-semibold text-gray-800 mb-4">Land Information</h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between border-b border-gray-100 pb-3">
+                                    <span class="text-gray-600">Land Area</span>
+                                    <span class="font-semibold text-gray-800">@Model.LandArea.ToString("F2") Acres</span>
+                                </div>
+                                <div class="flex justify-between border-b border-gray-100 pb-3">
+                                    <span class="text-gray-600">Land Location</span>
+                                    <span class="font-semibold text-gray-800">@Model.LandLocation</span>
+                                </div>
+                                <div class="flex justify-between border-b border-gray-100 pb-3">
+                                    <span class="text-gray-600">Land Type</span>
+                                    <span class="font-semibold text-gray-800">@Model.LandType</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-6">
+                            <h3 class="text-xl font-semibold text-gray-800 mb-4">Location Details</h3>
+                            <div class="space-y-4">
+                                <div class="bg-gray-50 rounded-xl p-6 text-center">
+                                    <svg class="w-12 h-12 text-gray-400 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                    <p class="text-gray-600 mb-2">Location Map</p>
+                                    <p class="text-sm text-gray-500">Map integration available for detailed location view</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Information Tab -->
+                <div id="payment-content" class="tab-content hidden">
+                    <div class="space-y-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-6">Payment Information</h3>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                            <div class="text-center p-6 bg-green-50 rounded-xl">
+                                <div class="text-2xl font-bold text-green-600">Rs. @Model.LandValue.ToString("N0")</div>
+                                <div class="text-sm text-gray-600">Total Land Value</div>
+                            </div>
+                            <div class="text-center p-6 bg-blue-50 rounded-xl">
+                                <div class="text-2xl font-bold text-blue-600">Rs. @Model.PaidAmount.ToString("N0")</div>
+                                <div class="text-sm text-gray-600">Amount Paid</div>
+                            </div>
+                            <div class="text-center p-6 bg-yellow-50 rounded-xl">
+                                <div class="text-2xl font-bold text-yellow-600">Rs. @Model.RemainingAmount.ToString("N0")</div>
+                                <div class="text-sm text-gray-600">Remaining Amount</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-gray-600">Payment Status:</span>
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold
+                                    @(Model.PaymentStatus?.Name == "Paid" ? "bg-green-100 text-green-800" :
+                                                                            Model.PaymentStatus?.Name == "Pending" ? "bg-yellow-100 text-yellow-800" :
+                                                                            "bg-red-100 text-red-800")">
+                                    @Model.PaymentStatus?.Name
+                                </span>
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                Last Updated: @Model.CreatedAt.ToString("MMM dd, yyyy")
+                            </div>
+                        </div>
+
+                        @if (!string.IsNullOrEmpty(Model.Remarks))
+                        {
+                            <div class="bg-blue-50 rounded-xl p-6">
+                                <h4 class="font-semibold text-gray-800 mb-2">Remarks</h4>
+                                <p class="text-gray-600">@Model.Remarks</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="bg-white rounded-2xl shadow-lg p-6">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">Quick Actions</h3>
+            <div class="flex flex-wrap gap-4">
+                <a href="@Url.Action("DownloadLandOwnerProfilePdf", new { id = Model.LandOwnerId })"
+                   class="flex items-center space-x-2 bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors duration-200">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    <span>Download Profile PDF</span>
+                </a>
+                <a href="@Url.Action("Index", "Profiles")"
+                   class="flex items-center space-x-2 border border-gray-300 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                    <span>Search Another Profile</span>
+                </a>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a href="@Url.Action("Edit", "ProjectLandOwners", new { id = Model.LandOwnerId })"
+                       class="flex items-center space-x-2 border border-gray-300 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                        </svg>
+                        <span>Edit Land Owner</span>
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Tab functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const targetTab = this.getAttribute('data-tab');
+
+                    // Update tab buttons
+                    tabButtons.forEach(btn => {
+                        btn.classList.remove('border-green-500', 'text-green-600');
+                        btn.classList.add('border-transparent', 'text-gray-500');
+                    });
+                    this.classList.remove('border-transparent', 'text-gray-500');
+                    this.classList.add('border-green-500', 'text-green-600');
+
+                    // Update tab contents
+                    tabContents.forEach(content => {
+                        content.classList.remove('active');
+                        content.classList.add('hidden');
+                    });
+
+                    const targetContent = document.getElementById(`${targetTab}-content`);
+                    targetContent.classList.remove('hidden');
+                    targetContent.classList.add('active');
+                });
+            });
+        });
+    </script>
+}

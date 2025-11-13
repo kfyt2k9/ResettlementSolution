@@ -1,0 +1,204 @@
+﻿@model ResettlementSolution.Models.ContactMessage
+@{
+    ViewData["Title"] = "Contact Us";
+}
+
+<div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-12">
+    <div class="container mx-auto px-4">
+        <!-- Header -->
+        <div class="text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Contact Us</h1>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                Get in touch with our team for support, questions, or partnership opportunities.
+            </p>
+        </div>
+
+        <!-- Success/Error Messages -->
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="max-w-2xl mx-auto mb-8">
+                <div class="bg-green-50 border border-green-200 rounded-xl p-4 flex items-center space-x-3 animate-fade-in">
+                    <i class="fas fa-check-circle text-green-500 text-xl"></i>
+                    <div>
+                        <p class="text-green-800 font-medium">@TempData["SuccessMessage"]</p>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="max-w-2xl mx-auto mb-8">
+                <div class="bg-red-50 border border-red-200 rounded-xl p-4 flex items-center space-x-3 animate-fade-in">
+                    <i class="fas fa-exclamation-circle text-red-500 text-xl"></i>
+                    <div>
+                        <p class="text-red-800 font-medium">@TempData["ErrorMessage"]</p>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+            <!-- Contact Information & QR Code (same as before) -->
+            <!-- ... your existing contact info and QR code ... -->
+            <!-- Enhanced Contact Form -->
+            <div class="dashboard-card p-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">Send us a Message</h2>
+                <p class="text-gray-600 mb-6">We typically respond within 24 hours</p>
+
+                <form method="post" asp-controller="Home" asp-action="Contact" class="space-y-6" id="contactForm">
+                    @Html.AntiForgeryToken()
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label asp-for="FirstName" class="block text-sm font-medium text-gray-700 mb-2"></label>
+                            <input asp-for="FirstName" class="form-control-enhanced" placeholder="Enter your first name">
+                            <span asp-validation-for="FirstName" class="text-red-500 text-xs mt-1"></span>
+                        </div>
+                        <div>
+                            <label asp-for="LastName" class="block text-sm font-medium text-gray-700 mb-2"></label>
+                            <input asp-for="LastName" class="form-control-enhanced" placeholder="Enter your last name">
+                            <span asp-validation-for="LastName" class="text-red-500 text-xs mt-1"></span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label asp-for="Email" class="block text-sm font-medium text-gray-700 mb-2"></label>
+                        <input asp-for="Email" type="email" class="form-control-enhanced" placeholder="Enter your email">
+                        <span asp-validation-for="Email" class="text-red-500 text-xs mt-1"></span>
+                    </div>
+
+                    <div>
+                        <label asp-for="Subject" class="block text-sm font-medium text-gray-700 mb-2"></label>
+                        <select asp-for="Subject" class="form-control-enhanced">
+                            <option value="">Select a subject</option>
+                            <option value="Technical Support">Technical Support</option>
+                            <option value="Feature Request">Feature Request</option>
+                            <option value="Partnership Inquiry">Partnership Inquiry</option>
+                            <option value="General Question">General Question</option>
+                            <option value="Bug Report">Bug Report</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <span asp-validation-for="Subject" class="text-red-500 text-xs mt-1"></span>
+                    </div>
+
+                    <div>
+                        <label asp-for="Message" class="block text-sm font-medium text-gray-700 mb-2"></label>
+                        <textarea asp-for="Message" class="form-control-enhanced h-32" placeholder="Tell us how we can help you..."></textarea>
+                        <div class="flex justify-between items-center mt-1">
+                            <span asp-validation-for="Message" class="text-red-500 text-xs"></span>
+                            <span class="text-gray-500 text-xs" id="charCount">0/1000 characters</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-enhanced w-full group" id="submitBtn">
+                        <i class="fas fa-paper-plane mr-2 group-hover:scale-110 transition-transform"></i>
+                        <span id="submitText">Send Message</span>
+                        <div id="submitSpinner" class="hidden ml-2">
+                            <div class="loading-spinner-small"></div>
+                        </div>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Real-time Support Status -->
+        <div class="max-w-4xl mx-auto mt-16">
+            <div class="dashboard-card p-8 text-center">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">📊 Live Support Status</h2>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="text-center p-4 bg-blue-50 rounded-xl">
+                        <div class="text-2xl font-bold text-blue-600" id="responseTime">24h</div>
+                        <div class="text-gray-600 text-sm">Avg. Response</div>
+                    </div>
+                    <div class="text-center p-4 bg-green-50 rounded-xl">
+                        <div class="text-2xl font-bold text-green-600" id="successRate">98%</div>
+                        <div class="text-gray-600 text-sm">Success Rate</div>
+                    </div>
+                    <div class="text-center p-4 bg-purple-50 rounded-xl">
+                        <div class="text-2xl font-bold text-purple-600" id="supportHours">24/7</div>
+                        <div class="text-gray-600 text-sm">Support</div>
+                    </div>
+                    <div class="text-center p-4 bg-orange-50 rounded-xl">
+                        <div class="text-2xl font-bold text-orange-600" id="satisfaction">99%</div>
+                        <div class="text-gray-600 text-sm">Satisfaction</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Character count for message
+        const messageTextarea = document.getElementById('Message');
+        const charCount = document.getElementById('charCount');
+
+        messageTextarea.addEventListener('input', function() {
+            const length = this.value.length;
+            charCount.textContent = `${length}/1000 characters`;
+
+            if (length > 800) {
+                charCount.className = 'text-orange-500 text-xs';
+            } else {
+                charCount.className = 'text-gray-500 text-xs';
+            }
+        });
+
+        // Form submission handling
+        const contactForm = document.getElementById('contactForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const submitText = document.getElementById('submitText');
+        const submitSpinner = document.getElementById('submitSpinner');
+
+        contactForm.addEventListener('submit', function() {
+            submitText.textContent = 'Sending...';
+            submitSpinner.classList.remove('hidden');
+            submitBtn.disabled = true;
+        });
+
+        // Real-time status animation
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start);
+                }
+            }, 16);
+        }
+
+        // Animate the stats on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                animateCounter(document.getElementById('successRate'), 98);
+                animateCounter(document.getElementById('satisfaction'), 99);
+            }, 1000);
+        });
+    </script>
+
+    <style>
+        .loading-spinner-small {
+            border: 2px solid #f3f4f6;
+            border-top: 2px solid #3b82f6;
+            border-radius: 50%;
+            width: 16px;
+            height: 16px;
+            animation: spin 1s linear infinite;
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @@keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+}

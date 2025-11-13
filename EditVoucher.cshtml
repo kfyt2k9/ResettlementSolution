@@ -1,0 +1,245 @@
+﻿@model ResettlementSolution.Models.EditableVoucherModel
+@{
+    ViewData["Title"] = "Edit Voucher";
+    var projects = ViewBag.Projects as List<ResettlementSolution.Models.Project> ?? new List<ResettlementSolution.Models.Project>();
+    var allowanceTypes = ViewBag.AllowanceTypes as List<ResettlementSolution.Models.AllowanceType> ?? new List<ResettlementSolution.Models.AllowanceType>();
+    var isEditMode = ViewBag.IsEditMode ?? false;
+    var voucherNumber = ViewBag.VoucherNumber as string;
+    var isAdmin = User.IsInRole("Admin");
+}
+
+@if (!isAdmin)
+{
+    <div class="container mx-auto px-4 py-6 max-w-7xl">
+        <div class="bg-red-50 border-l-4 border-red-500 p-4">
+            <div class="flex">
+                <div class="flex-shrink-0">
+                    <i class="fas fa-exclamation-circle text-red-500 text-xl"></i>
+                </div>
+                <div class="ml-3">
+                    <h3 class="text-sm font-medium text-red-800">Access Denied</h3>
+                    <p class="text-sm text-red-700 mt-1">
+                        You do not have permission to edit vouchers. Please contact an administrator.
+                    </p>
+                    <div class="mt-4">
+                        <a href="@Url.Action("VoucherList")" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+                            Back to Voucher List
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="container mx-auto px-4 py-6 max-w-7xl">
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-2xl font-bold">Edit Voucher: @voucherNumber</h1>
+            <div class="flex space-x-2">
+                <button type="submit" form="editVoucherForm" class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded">
+                    Save Changes
+                </button>
+                <a href="@Url.Action("Preview", new { id = Model.VoucherId })" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+                    Preview
+                </a>
+                <a href="@Url.Action("VoucherList")" class="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded">
+                    Back to List
+                </a>
+            </div>
+        </div>
+
+        <form id="editVoucherForm" method="post" asp-action="Edit" asp-route-id="@Model.VoucherId">
+            @Html.AntiForgeryToken()
+
+            <!-- Voucher Header Information -->
+            <div class="bg-white shadow-md rounded-lg p-6 mb-6">
+                <h3 class="text-lg font-semibold mb-4">Voucher Header Information</h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Company Name</label>
+                        <input type="text" asp-for="CompanyName" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Voucher Title</label>
+                        <input type="text" asp-for="VoucherTitle" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Project Information</label>
+                        <input type="text" asp-for="ProjectInfo" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Voucher Date</label>
+                        <input type="date" asp-for="VoucherDate" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight">
+                    </div>
+                </div>
+
+                <!-- Approval Information -->
+                <div class="mt-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Approval Information</label>
+                    <textarea asp-for="ApprovalInfo1" rows="2" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight mb-2"></textarea>
+                    <textarea asp-for="ApprovalInfo2" rows="2" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight mb-2"></textarea>
+                    <textarea asp-for="ApprovalInfo3" rows="2" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight"></textarea>
+                </div>
+
+                <!-- Location Details -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Tehsil</label>
+                        <input type="text" asp-for="Tehsil" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">District</label>
+                        <input type="text" asp-for="District" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">General Remarks</label>
+                        <input type="text" asp-for="GeneralRemarks" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight">
+                    </div>
+                </div>
+
+                <!-- Signature Fields -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mt-4">
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Prepared By</label>
+                        <input type="text" asp-for="PreparedBy" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Checked By</label>
+                        <input type="text" asp-for="CheckedBy" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Approved By</label>
+                        <input type="text" asp-for="ApprovedBy" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Authorized By</label>
+                        <input type="text" asp-for="AuthorizedBy" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Details -->
+            <div class="bg-white shadow-md rounded-lg p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-semibold">Payment Details</h3>
+                    <div class="text-lg font-bold">
+                        Total: <span id="totalAmount">@Model.TotalAmount.ToString("N0")</span> |
+                        Persons: <span id="totalPersons">@Model.TotalPersons</span>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="min-w-full bg-white border border-gray-200">
+                        <thead class="bg-gray-100">
+                            <tr>
+                                <th class="py-2 px-4 border-b text-left font-semibold">
+                                    <input type="checkbox" id="selectAllPersons" checked> Select
+                                </th>
+                                <th class="py-2 px-4 border-b text-left font-semibold">Name & Details</th>
+                                <th class="py-2 px-4 border-b text-left font-semibold">Amount (PKR)</th>
+                                <th class="py-2 px-4 border-b text-left font-semibold">Cheque Details</th>
+                                <th class="py-2 px-4 border-b text-left font-semibold">Remarks</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (int i = 0; i < Model.Persons.Count; i++)
+                            {
+                                var person = Model.Persons[i];
+                                <tr class="hover:bg-gray-50">
+                                    <td class="py-2 px-4 border-b">
+                                        <input type="hidden" asp-for="Persons[i].PersonId" />
+                                        <input type="hidden" asp-for="Persons[i].PaymentId" />
+                                        <input type="checkbox" asp-for="Persons[i].IsSelected" class="person-select">
+                                    </td>
+                                    <td class="py-2 px-4 border-b">
+                                        <div class="font-medium">@person.FullName</div>
+                                        <div class="text-sm text-gray-500">
+                                            @person.FatherName | @person.GovernmentId
+                                            <br>Khasra: @person.KhasraNo | Area: @person.LandArea?.ToString("F2")
+                                        </div>
+                                    </td>
+                                    <td class="py-2 px-4 border-b">
+                                        <input type="number" asp-for="Persons[i].Amount"
+                                               class="amount-input shadow appearance-none border rounded w-full py-1 px-2 text-gray-700 leading-tight"
+                                               min="0" step="0.01" required>
+                                    </td>
+                                    <td class="py-2 px-4 border-b">
+                                        <div class="space-y-2">
+                                            <input type="text" asp-for="Persons[i].ChequeNumber"
+                                                   class="shadow appearance-none border rounded w-full py-1 px-2 text-gray-700 leading-tight"
+                                                   placeholder="Cheque No.">
+                                            <input type="date" asp-for="Persons[i].ChequeDate"
+                                                   class="shadow appearance-none border rounded w-full py-1 px-2 text-gray-700 leading-tight">
+                                            <select asp-for="Persons[i].PaymentMethod"
+                                                    class="shadow appearance-none border rounded w-full py-1 px-2 text-gray-700 leading-tight">
+                                                <option value="Cheque">Cheque</option>
+                                                <option value="Cash">Cash</option>
+                                                <option value="Bank Transfer">Bank Transfer</option>
+                                            </select>
+                                        </div>
+                                    </td>
+                                    <td class="py-2 px-4 border-b">
+                                        <input type="text" asp-for="Persons[i].Remarks"
+                                               class="shadow appearance-none border rounded w-full py-1 px-2 text-gray-700 leading-tight"
+                                               placeholder="Remarks">
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    @section Scripts {
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                const selectAllCheckbox = document.getElementById('selectAllPersons');
+                const personSelects = document.querySelectorAll('.person-select');
+                const amountInputs = document.querySelectorAll('.amount-input');
+                const totalAmountSpan = document.getElementById('totalAmount');
+                const totalPersonsSpan = document.getElementById('totalPersons');
+
+                // Select All functionality
+                selectAllCheckbox.addEventListener('change', function() {
+                    personSelects.forEach(checkbox => {
+                        checkbox.checked = this.checked;
+                    });
+                    calculateTotals();
+                });
+
+                // Calculate totals
+                function calculateTotals() {
+                    let totalAmount = 0;
+                    let selectedCount = 0;
+
+                    personSelects.forEach((checkbox, index) => {
+                        if (checkbox.checked) {
+                            const amount = parseFloat(amountInputs[index].value) || 0;
+                            totalAmount += amount;
+                            selectedCount++;
+                        }
+                    });
+
+                    totalAmountSpan.textContent = 'Rs. ' + totalAmount.toLocaleString();
+                    totalPersonsSpan.textContent = selectedCount;
+                }
+
+                // Update totals when amounts or selections change
+                amountInputs.forEach(input => {
+                    input.addEventListener('input', calculateTotals);
+                });
+
+                personSelects.forEach(checkbox => {
+                    checkbox.addEventListener('change', calculateTotals);
+                });
+
+                // Initial calculation
+                calculateTotals();
+            });
+        </script>
+    }
+}

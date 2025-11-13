@@ -1,0 +1,98 @@
+﻿@model ResettlementSolution.Models.ProjectLandOwner
+
+@{
+    ViewData["Title"] = "Delete Land Owner";
+}
+
+<div class="min-h-screen bg-gray-50 py-8">
+    <div class="container mx-auto px-4 max-w-2xl">
+        <div class="bg-white rounded-xl shadow-lg p-8">
+            <!-- Header -->
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                    </svg>
+                </div>
+                <h1 class="text-2xl font-bold text-gray-800 mb-2">Delete Land Owner</h1>
+                <p class="text-gray-600">Are you sure you want to delete this land owner? This action cannot be undone.</p>
+            </div>
+
+            <!-- Land Owner Details -->
+            <div class="bg-red-50 border border-red-200 rounded-lg p-6 mb-6">
+                <h3 class="text-lg font-semibold text-red-800 mb-4">Land Owner Information</h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-red-700">Full Name</label>
+                        <p class="mt-1 text-sm text-red-800 font-semibold">@Model.FullName</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-red-700">Father Name</label>
+                        <p class="mt-1 text-sm text-red-800">@(Model.FatherName ?? "N/A")</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-red-700">CNIC</label>
+                        <p class="mt-1 text-sm text-red-800">@(Model.GovernmentId ?? "N/A")</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-red-700">Contact Phone</label>
+                        <p class="mt-1 text-sm text-red-800">@(Model.ContactPhone ?? "N/A")</p>
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-red-700">Land Location</label>
+                        <p class="mt-1 text-sm text-red-800">@Model.LandLocation</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-red-700">Land Area</label>
+                        <p class="mt-1 text-sm text-red-800">@Model.LandArea.ToString("F2") Acres</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-red-700">Land Value</label>
+                        <p class="mt-1 text-sm text-red-800">Rs. @Model.LandValue.ToString("N0")</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Warning Message -->
+            <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
+                <div class="flex">
+                    <div class="flex-shrink-0">
+                        <svg class="h-5 w-5 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                        </svg>
+                    </div>
+                    <div class="ml-3">
+                        <h3 class="text-sm font-medium text-yellow-800">Warning</h3>
+                        <div class="mt-2 text-sm text-yellow-700">
+                            <p>Deleting this land owner will permanently remove all associated data including payment records and land information. This action cannot be undone.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Delete Form -->
+            <form asp-action="DeleteLandOwner" method="post">
+                <input type="hidden" asp-for="LandOwnerId" />
+                @Html.AntiForgeryToken()
+
+                <div class="flex justify-end space-x-4">
+                    <a href="@Url.Action("Details", new { id = Model.ProjectId })"
+                       class="px-6 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors duration-200 font-medium">
+                        Cancel
+                    </a>
+                    <button type="submit"
+                            class="px-6 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-colors duration-200 font-medium">
+                        Delete Land Owner
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

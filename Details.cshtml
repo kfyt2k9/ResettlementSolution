@@ -1,0 +1,160 @@
+﻿@model ResettlementSolution.Models.ProjectLandOwner
+
+@{
+    ViewData["Title"] = "Land Owner Details";
+    var isAdmin = User.IsInRole("Admin");
+}
+
+<div class="container mx-auto px-4 py-6">
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <div class="flex justify-between items-center mb-6">
+            <div>
+                <h1 class="text-2xl font-bold text-gray-800">Land Owner Details</h1>
+                <p class="text-gray-600 mt-1">Complete information about the land owner</p>
+            </div>
+
+            @if (isAdmin)
+            {
+                <div class="flex space-x-3">
+                    <a asp-action="Edit" asp-route-id="@Model.LandOwnerId"
+                       class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg font-medium">
+                        Edit
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@Model.LandOwnerId"
+                       class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg font-medium">
+                        Delete
+                    </a>
+                </div>
+            }
+        </div>
+
+        <!-- Success Message -->
+        @if (TempData["Success"] != null)
+        {
+            <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-6">
+                @TempData["Success"]
+            </div>
+        }
+
+        <div class="bg-white shadow-lg rounded-lg overflow-hidden">
+            <!-- Personal Information -->
+            <div class="border-b border-gray-200 px-6 py-4">
+                <h2 class="text-lg font-semibold text-gray-800">Personal Information</h2>
+            </div>
+            <div class="px-6 py-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-600">Full Name</label>
+                        <p class="mt-1 text-lg font-semibold text-gray-800">@Model.FullName</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-600">Father Name</label>
+                        <p class="mt-1 text-gray-800">@(Model.FatherName ?? "N/A")</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-600">Government ID</label>
+                        <p class="mt-1 text-gray-800">@(Model.GovernmentId ?? "N/A")</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-600">Contact Phone</label>
+                        <p class="mt-1 text-gray-800">@(Model.ContactPhone ?? "N/A")</p>
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-600">Address</label>
+                        <p class="mt-1 text-gray-800">@(Model.Address ?? "N/A")</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Land Information -->
+            <div class="border-b border-gray-200 px-6 py-4 bg-gray-50">
+                <h2 class="text-lg font-semibold text-gray-800">Land Information</h2>
+            </div>
+            <div class="px-6 py-4 bg-gray-50">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-600">Project</label>
+                        <p class="mt-1 text-gray-800">@Model.Project?.Name</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-600">Land Area</label>
+                        <p class="mt-1 text-gray-800">@Model.LandArea.ToString("F2") Acres</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-600">Land Type</label>
+                        <p class="mt-1 text-gray-800">@Model.LandType</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-600">Land Location</label>
+                        <p class="mt-1 text-gray-800">@Model.LandLocation</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Information -->
+            <div class="border-b border-gray-200 px-6 py-4">
+                <h2 class="text-lg font-semibold text-gray-800">Payment Information</h2>
+            </div>
+            <div class="px-6 py-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-600">Land Value</label>
+                        <p class="mt-1 text-xl font-bold text-green-600">Rs. @Model.LandValue.ToString("N0")</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-600">Paid Amount</label>
+                        <p class="mt-1 text-lg font-semibold text-blue-600">Rs. @Model.PaidAmount.ToString("N0")</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-600">Remaining Amount</label>
+                        <p class="mt-1 text-lg font-semibold text-orange-600">Rs. @Model.RemainingAmount.ToString("N0")</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-600">Payment Status</label>
+                        <p class="mt-1">
+                            <span class="px-3 py-1 rounded-full text-sm font-medium
+                                      @(Model.PaymentStatus?.Name == "Paid" ? "bg-green-100 text-green-800" :
+                                                                          Model.PaymentStatus?.Name == "Pending" ? "bg-yellow-100 text-yellow-800" :
+                                                                          "bg-gray-100 text-gray-800")">
+                                @Model.PaymentStatus?.Name
+                            </span>
+                        </p>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.Remarks))
+                    {
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium text-gray-600">Remarks</label>
+                            <p class="mt-1 text-gray-800">@Model.Remarks</p>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="bg-gray-50 px-6 py-4 border-t border-gray-200">
+                <div class="flex justify-between items-center text-sm text-gray-500">
+                    <div>
+                        <span>Created by: @(Model.CreatedBy ?? "System")</span>
+                        <span class="mx-2">•</span>
+                        <span>Created: @Model.CreatedAt.ToString("MMMM dd, yyyy")</span>
+                    </div>
+                    <a asp-action="Index" class="text-blue-600 hover:text-blue-800 font-medium">
+                        ← Back to List
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

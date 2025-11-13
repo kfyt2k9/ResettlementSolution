@@ -1,0 +1,264 @@
+﻿@model ResettlementSolution.Models.VoucherPreviewModel
+@{
+    ViewData["Title"] = "Preview Vouchers";
+    var isAdmin = User.IsInRole("Admin");
+}
+
+<div class="container mx-auto px-4 py-6 max-w-7xl">
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold">Preview Payment Vouchers</h1>
+        <div class="flex space-x-2">
+            @if (isAdmin)
+            {
+                <button id="saveVouchersBtn" class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded">
+                    Save & Generate Vouchers
+                </button>
+            }
+            <a href="@Url.Action("Index", "Vouchers")" class="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded">
+                Back to Selection
+            </a>
+        </div>
+    </div>
+
+    <!-- Summary Information -->
+    <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-6">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div>
+                <div class="text-sm text-blue-800">Project</div>
+                <div class="font-bold text-blue-900">@Model.VoucherData.Project?.Name</div>
+            </div>
+            <div>
+                <div class="text-sm text-blue-800">Allowance Type</div>
+                <div class="font-bold text-blue-900">@Model.VoucherData.AllowanceType?.Name</div>
+            </div>
+            <div>
+                <div class="text-sm text-blue-800">Total Persons</div>
+                <div class="font-bold text-blue-900">@Model.VoucherData.Persons.Count</div>
+            </div>
+            <div>
+                <div class="text-sm text-blue-800">Total Amount</div>
+                <div class="font-bold text-blue-900" id="totalAmount">0</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Voucher Details Form -->
+    <form id="voucherSaveForm">
+        <input type="hidden" name="ProjectId" value="@Model.VoucherData.Filter.ProjectId" />
+        <input type="hidden" name="AllowanceTypeId" value="@Model.VoucherData.Filter.AllowanceTypeId" />
+        <input type="hidden" name="VoucherDate" value="@Model.VoucherData.Filter.VoucherDate.ToString("yyyy-MM-dd")" />
+
+        <div class="bg-white shadow-md rounded-lg p-6 mb-6">
+            <h3 class="text-lg font-semibold mb-4">Payment Details</h3>
+
+            <div class="overflow-x-auto">
+                <table class="min-w-full bg-white border border-gray-200">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="py-2 px-4 border-b text-left font-semibold">Select</th>
+                            <th class="py-2 px-4 border-b text-left font-semibold">Name & Father Name</th>
+                            <th class="py-2 px-4 border-b text-left font-semibold">CNIC</th>
+                            <th class="py-2 px-4 border-b text-left font-semibold">Khasra No.</th>
+                            <th class="py-2 px-4 border-b text-left font-semibold">Land Area</th>
+                            <th class="py-2 px-4 border-b text-left font-semibold">Amount (PKR)</th>
+                            <th class="py-2 px-4 border-b text-left font-semibold">Cheque No.</th>
+                            <th class="py-2 px-4 border-b text-left font-semibold">Cheque Date</th>
+                            <th class="py-2 px-4 border-b text-left font-semibold">Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (int i = 0; i < Model.VoucherData.Persons.Count; i++)
+                        {
+                            var person = Model.VoucherData.Persons[i];
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-2 px-4 border-b">
+                                    <input type="checkbox" name="Persons[@i].PersonId" value="@person.PersonId" checked
+                                           class="person-select h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                                </td>
+                                <td class="py-2 px-4 border-b">
+                                    <input type="hidden" name="Persons[@i].PersonId" value="@person.PersonId" />
+                                    <div class="font-medium">@person.FullName</div>
+                                    <div class="text-sm text-gray-500">@person.FatherName</div>
+                                </td>
+                                <td class="py-2 px-4 border-b">@person.GovernmentId</td>
+                                <td class="py-2 px-4 border-b">@person.KhasraNo</td>
+                                <td class="py-2 px-4 border-b">@(person.LandArea?.ToString("F2") ?? "N/A")</td>
+                                <td class="py-2 px-4 border-b">
+                                    <input type="number" name="Persons[@i].Amount" value="@Model.VoucherData.AllowanceType?.DefaultAmount"
+                                           class="amount-input shadow appearance-none border rounded w-full py-1 px-2 text-gray-700 leading-tight"
+                                           min="0" step="0.01" required>
+                                </td>
+                                <td class="py-2 px-4 border-b">
+                                    <input type="text" name="Persons[@i].ChequeNumber"
+                                           class="shadow appearance-none border rounded w-full py-1 px-2 text-gray-700 leading-tight"
+                                           placeholder="Cheque No.">
+                                </td>
+                                <td class="py-2 px-4 border-b">
+                                    <input type="date" name="Persons[@i].ChequeDate" value="@Model.VoucherData.Filter.VoucherDate.ToString("yyyy-MM-dd")"
+                                           class="shadow appearance-none border rounded w-full py-1 px-2 text-gray-700 leading-tight">
+                                </td>
+                                <td class="py-2 px-4 border-b">
+                                    <input type="text" name="Persons[@i].Remarks"
+                                           class="shadow appearance-none border rounded w-full py-1 px-2 text-gray-700 leading-tight"
+                                           placeholder="Remarks">
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </form>
+
+    @if (!isAdmin)
+    {
+        <!-- Message for non-admin users -->
+        <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 mt-6">
+            <div class="flex">
+                <div class="flex-shrink-0">
+                    <i class="fas fa-exclamation-triangle text-yellow-500 text-xl"></i>
+                </div>
+                <div class="ml-3">
+                    <p class="text-sm text-yellow-700">
+                        <strong>View Only:</strong> You do not have permission to save or generate vouchers. Please contact an administrator.
+                    </p>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50">
+        <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+            <div class="mt-3 text-center">
+                <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100">
+                    <svg class="animate-spin h-6 w-6 text-green-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg leading-6 font-medium text-gray-900 mt-2">Saving Vouchers...</h3>
+                <p class="text-sm text-gray-500 mt-1">Please wait while we save the payment records.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (isAdmin)
+{
+    @section Scripts {
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                const saveBtn = document.getElementById('saveVouchersBtn');
+                const loadingSpinner = document.getElementById('loadingSpinner');
+                const amountInputs = document.querySelectorAll('.amount-input');
+                const totalAmountDiv = document.getElementById('totalAmount');
+
+                // Calculate total amount
+                function calculateTotalAmount() {
+                    let total = 0;
+                    amountInputs.forEach(input => {
+                        if (input.closest('tr').querySelector('.person-select').checked) {
+                            total += parseFloat(input.value) || 0;
+                        }
+                    });
+                    totalAmountDiv.textContent = 'Rs. ' + total.toLocaleString();
+                }
+
+                // Update total amount when amounts change
+                amountInputs.forEach(input => {
+                    input.addEventListener('input', calculateTotalAmount);
+                });
+
+                // Update total amount when selection changes
+                document.querySelectorAll('.person-select').forEach(checkbox => {
+                    checkbox.addEventListener('change', calculateTotalAmount);
+                });
+
+                // Initial calculation
+                calculateTotalAmount();
+
+                // Save vouchers
+                saveBtn.addEventListener('click', function() {
+                    const selectedPersons = document.querySelectorAll('.person-select:checked');
+                    if (selectedPersons.length === 0) {
+                        alert('Please select at least one person to generate vouchers.');
+                        return;
+                    }
+
+                    // Validate amounts
+                    let valid = true;
+                    document.querySelectorAll('.person-select:checked').forEach(checkbox => {
+                        const row = checkbox.closest('tr');
+                        const amountInput = row.querySelector('.amount-input');
+                        if (!amountInput.value || parseFloat(amountInput.value) <= 0) {
+                            valid = false;
+                            amountInput.classList.add('border-red-500');
+                        } else {
+                            amountInput.classList.remove('border-red-500');
+                        }
+                    });
+
+                    if (!valid) {
+                        alert('Please enter valid amounts for all selected persons.');
+                        return;
+                    }
+
+                    loadingSpinner.classList.remove('hidden');
+
+                    // Prepare data
+                    const formData = new FormData(document.getElementById('voucherSaveForm'));
+                    const persons = [];
+
+                    document.querySelectorAll('.person-select:checked').forEach(checkbox => {
+                        const row = checkbox.closest('tr');
+                        const index = Array.from(row.parentNode.children).indexOf(row);
+
+                        persons.push({
+                            PersonId: parseInt(checkbox.value),
+                            Amount: parseFloat(row.querySelector('.amount-input').value),
+                            ChequeNumber: row.querySelector('input[name$=".ChequeNumber"]').value,
+                            ChequeDate: row.querySelector('input[name$=".ChequeDate"]').value,
+                            Remarks: row.querySelector('input[name$=".Remarks"]').value,
+                            PaymentMethod: 'Cheque'
+                        });
+                    });
+
+                    const requestData = {
+                        ProjectId: parseInt(formData.get('ProjectId')),
+                        AllowanceTypeId: parseInt(formData.get('AllowanceTypeId')),
+                        VoucherDate: formData.get('VoucherDate'),
+                        Persons: persons
+                    };
+
+                    // Send request
+                    fetch('@Url.Action("SaveVouchers", "Vouchers")', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+                        },
+                        body: JSON.stringify(requestData)
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        loadingSpinner.classList.add('hidden');
+
+                        if (data.success) {
+                            // Redirect to download
+                            window.location.href = '@Url.Action("DownloadVouchers", "Vouchers")' +
+                                '?fileContent=' + encodeURIComponent(data.fileContent) +
+                                '&fileName=' + encodeURIComponent(data.fileName);
+                        } else {
+                            alert('Error: ' + data.message);
+                        }
+                    })
+                    .catch(error => {
+                        loadingSpinner.classList.add('hidden');
+                        alert('Error saving vouchers: ' + error);
+                    });
+                });
+            });
+        </script>
+    }
+}

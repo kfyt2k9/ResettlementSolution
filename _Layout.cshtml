@@ -1,0 +1,550 @@
+﻿<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Resettlement Payments Portal</title>
+
+    <!-- Tailwind CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom Styles -->
+    <link href="~/css/site.css" rel="stylesheet" asp-append-version="true" />
+</head>
+<body class="bg-gray-100 text-gray-800 transition-all duration-300">
+    <div class="min-h-screen flex">
+        <!-- Sidebar Backdrop (for mobile) -->
+        <div id="sidebarBackdrop" class="fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden hidden"></div>
+
+        <!-- Sidebar Navigation -->
+        <div id="sidebar" class="w-64 bg-gradient-to-b from-blue-800 to-blue-900 shadow-xl fixed h-full z-50 transition-all duration-300 lg:translate-x-0 -translate-x-full">
+            <!-- Logo & Toggle -->
+            <div class="p-6 border-b border-blue-700 flex items-center justify-between">
+                <a href="/" class="flex items-center space-x-3 text-white transition-all duration-300">
+                    <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-lg">
+                        <i class="fas fa-home text-blue-600 text-xl"></i>
+                    </div>
+                    <div class="transition-all duration-300 opacity-100">
+                        <h1 class="text-xl font-bold">Resettlement</h1>
+                        <p class="text-blue-200 text-xs">Solutions Portal</p>
+                    </div>
+                </a>
+                <button id="sidebarToggle" class="lg:hidden text-white hover:text-blue-200 transition-colors">
+                    <i class="fas fa-times text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Collapse Toggle Button -->
+            <button id="collapseToggle" class="absolute -right-3 top-20 bg-blue-700 hover:bg-blue-600 text-white p-2 rounded-full shadow-lg transition-all duration-300 z-10 hidden lg:flex items-center justify-center">
+                <i class="fas fa-chevron-left text-sm transition-transform duration-300"></i>
+            </button>
+
+            <!-- Navigation Menu - FIXED SCROLLING -->
+            <div class="flex-1 overflow-hidden">
+                <nav class="p-4 space-y-2 h-full overflow-y-auto">
+                    <!-- Home -->
+                    <a href="/" class="nav-sidebar-item @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Home" ? "nav-sidebar-item-active" : "")">
+                        <i class="fas fa-home text-lg w-6"></i>
+                        <span class="transition-all duration-300 opacity-100">Home</span>
+                    </a>
+
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <!-- Dashboard -->
+                        <a href="/Dashboard" class="nav-sidebar-item @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Dashboard" ? "nav-sidebar-item-active" : "")">
+                            <i class="fas fa-chart-line text-lg w-6"></i>
+                            <span class="transition-all duration-300 opacity-100">Dashboard</span>
+                        </a>
+
+                        <!-- Projects -->
+                        <a href="/Projects" class="nav-sidebar-item @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Projects" ? "nav-sidebar-item-active" : "")">
+                            <i class="fas fa-project-diagram text-lg w-6"></i>
+                            <span class="transition-all duration-300 opacity-100">Projects</span>
+                        </a>
+
+                        <!-- ✅ ADDED VOUCHER TAB -->
+                        <a href="/Vouchers" class="nav-sidebar-item @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Vouchers" ? "nav-sidebar-item-active" : "")">
+                            <i class="fas fa-receipt text-lg w-6"></i>
+                            <span class="transition-all duration-300 opacity-100">Vouchers</span>
+                        </a>
+
+                        <!-- Payments -->
+                        <a href="/Payments" class="nav-sidebar-item @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Payments" ? "nav-sidebar-item-active" : "")">
+                            <i class="fas fa-money-bill-wave text-lg w-6"></i>
+                            <span class="transition-all duration-300 opacity-100">Payments</span>
+                        </a>
+
+                        <!-- Reports -->
+                        <a href="/Reports" class="nav-sidebar-item @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Reports" ? "nav-sidebar-item-active" : "")">
+                            <i class="fas fa-chart-bar text-lg w-6"></i>
+                            <span class="transition-all duration-300 opacity-100">Reports</span>
+                        </a>
+
+                        <!-- Profiles -->
+                        <a href="/Profiles" class="nav-sidebar-item @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Profiles" ? "nav-sidebar-item-active" : "")">
+                            <i class="fas fa-users text-lg w-6"></i>
+                            <span class="transition-all duration-300 opacity-100">Profiles</span>
+                        </a>
+
+                        <!-- Land Owners -->
+                        <a href="/ProjectLandOwners" class="nav-sidebar-item @(ViewContext.RouteData.Values["Controller"]?.ToString() == "ProjectLandOwners" ? "nav-sidebar-item-active" : "")">
+                            <i class="fas fa-landmark text-lg w-6"></i>
+                            <span class="transition-all duration-300 opacity-100">Land Owners</span>
+                        </a>
+
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <!-- Admin Section -->
+                            <div class="pt-4 mt-4 border-t border-blue-700">
+                                <p class="text-blue-300 text-xs font-semibold uppercase tracking-wider px-4 mb-2 transition-all duration-300 opacity-100">Admin</p>
+
+                                <a href="/Import" class="nav-sidebar-item">
+                                    <i class="fas fa-file-import text-lg w-6"></i>
+                                    <span class="transition-all duration-300 opacity-100">Import Data</span>
+                                </a>
+
+                                <a href="/ActivityLogs" class="nav-sidebar-item">
+                                    <i class="fas fa-clipboard-list text-lg w-6"></i>
+                                    <span class="transition-all duration-300 opacity-100">Activity Logs</span>
+                                </a>
+
+                                <a href="/Account/UserManagement" class="nav-sidebar-item">
+                                    <i class="fas fa-user-cog text-lg w-6"></i>
+                                    <span class="transition-all duration-300 opacity-100">User Management</span>
+                                </a>
+                            </div>
+                        }
+                    }
+
+                    <!-- Support Links -->
+                    <div class="pt-4 mt-4 border-t border-blue-700">
+                        <a href="/Home/Help" class="nav-sidebar-item">
+                            <i class="fas fa-question-circle text-lg w-6"></i>
+                            <span class="transition-all duration-300 opacity-100">Help Center</span>
+                        </a>
+
+                        <a href="/Home/Contact" class="nav-sidebar-item">
+                            <i class="fas fa-envelope text-lg w-6"></i>
+                            <span class="transition-all duration-300 opacity-100">Contact Us</span>
+                        </a>
+
+                        <a href="/Home/Privacy" class="nav-sidebar-item">
+                            <i class="fas fa-shield-alt text-lg w-6"></i>
+                            <span class="transition-all duration-300 opacity-100">Privacy Policy</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+
+            <!-- User Info & Logout -->
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <div class="p-4 border-t border-blue-700 bg-blue-900 transition-all duration-300">
+                    <div class="flex items-center space-x-3 mb-3">
+                        <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-white"></i>
+                        </div>
+                        <div class="flex-1 min-w-0 transition-all duration-300 opacity-100">
+                            <p class="text-white text-sm font-medium truncate">@User.Identity.Name</p>
+                            <p class="text-blue-300 text-xs">@(User.IsInRole("Admin") ? "Administrator" : "Viewer")</p>
+                        </div>
+                    </div>
+                    <form asp-controller="Account" asp-action="Logout" method="post" class="w-full">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-lg text-sm font-semibold transition-all duration-300 flex items-center justify-center space-x-2">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span class="transition-all duration-300 opacity-100">Logout</span>
+                        </button>
+                    </form>
+                </div>
+            }
+            else
+            {
+                <div class="p-4 border-t border-blue-700 bg-blue-900 transition-all duration-300">
+                    <a href="/Account/Login" class="w-full bg-green-600 hover:bg-green-700 text-white py-3 px-4 rounded-lg font-semibold transition-all duration-300 flex items-center justify-center space-x-2">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span class="transition-all duration-300 opacity-100">Login to System</span>
+                    </a>
+                </div>
+            }
+        </div>
+
+        <!-- Collapsed Sidebar (Mini) -->
+        <div id="sidebarCollapsed" class="w-20 bg-gradient-to-b from-blue-800 to-blue-900 shadow-xl fixed h-full z-50 transition-all duration-300 lg:translate-x-0 -translate-x-full hidden">
+            <!-- Logo Mini -->
+            <div class="p-4 border-b border-blue-700 flex items-center justify-center">
+                <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-lg">
+                    <i class="fas fa-home text-blue-600 text-xl"></i>
+                </div>
+            </div>
+
+            <!-- Collapse Toggle Button -->
+            <button id="expandToggle" class="absolute -right-3 top-20 bg-blue-700 hover:bg-blue-600 text-white p-2 rounded-full shadow-lg transition-all duration-300 z-10 flex items-center justify-center">
+                <i class="fas fa-chevron-right text-sm"></i>
+            </button>
+
+            <!-- Navigation Menu (Icons Only) - FIXED SCROLLING -->
+            <div class="flex-1 overflow-hidden">
+                <nav class="p-2 space-y-2 h-full overflow-y-auto">
+                    <a href="/" class="nav-sidebar-item justify-center @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Home" ? "nav-sidebar-item-active" : "")" title="Home">
+                        <i class="fas fa-home text-lg"></i>
+                    </a>
+
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <a href="/Dashboard" class="nav-sidebar-item justify-center @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Dashboard" ? "nav-sidebar-item-active" : "")" title="Dashboard">
+                            <i class="fas fa-chart-line text-lg"></i>
+                        </a>
+
+                        <a href="/Projects" class="nav-sidebar-item justify-center @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Projects" ? "nav-sidebar-item-active" : "")" title="Projects">
+                            <i class="fas fa-project-diagram text-lg"></i>
+                        </a>
+
+                        <!-- ✅ ADDED VOUCHER TAB (COLLAPSED) -->
+                        <a href="/Vouchers" class="nav-sidebar-item justify-center @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Vouchers" ? "nav-sidebar-item-active" : "")" title="Vouchers">
+                            <i class="fas fa-receipt text-lg"></i>
+                        </a>
+
+                        <a href="/Payments" class="nav-sidebar-item justify-center @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Payments" ? "nav-sidebar-item-active" : "")" title="Payments">
+                            <i class="fas fa-money-bill-wave text-lg"></i>
+                        </a>
+
+                        <a href="/Reports" class="nav-sidebar-item justify-center @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Reports" ? "nav-sidebar-item-active" : "")" title="Reports">
+                            <i class="fas fa-chart-bar text-lg"></i>
+                        </a>
+
+                        <a href="/Profiles" class="nav-sidebar-item justify-center @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Profiles" ? "nav-sidebar-item-active" : "")" title="Profiles">
+                            <i class="fas fa-users text-lg"></i>
+                        </a>
+
+                        <a href="/ProjectLandOwners" class="nav-sidebar-item justify-center @(ViewContext.RouteData.Values["Controller"]?.ToString() == "ProjectLandOwners" ? "nav-sidebar-item-active" : "")" title="Land Owners">
+                            <i class="fas fa-landmark text-lg"></i>
+                        </a>
+
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <div class="pt-4 mt-4 border-t border-blue-700 space-y-2">
+                                <a href="/Import" class="nav-sidebar-item justify-center" title="Import Data">
+                                    <i class="fas fa-file-import text-lg"></i>
+                                </a>
+
+                                <a href="/ActivityLogs" class="nav-sidebar-item justify-center" title="Activity Logs">
+                                    <i class="fas fa-clipboard-list text-lg"></i>
+                                </a>
+
+                                <a href="/Account/UserManagement" class="nav-sidebar-item justify-center" title="User Management">
+                                    <i class="fas fa-user-cog text-lg"></i>
+                                </a>
+                            </div>
+                        }
+                    }
+
+                    <!-- Support Links -->
+                    <div class="pt-4 mt-4 border-t border-blue-700 space-y-2">
+                        <a href="/Home/Help" class="nav-sidebar-item justify-center" title="Help Center">
+                            <i class="fas fa-question-circle text-lg"></i>
+                        </a>
+
+                        <a href="/Home/Contact" class="nav-sidebar-item justify-center" title="Contact Us">
+                            <i class="fas fa-envelope text-lg"></i>
+                        </a>
+
+                        <a href="/Home/Privacy" class="nav-sidebar-item justify-center" title="Privacy Policy">
+                            <i class="fas fa-shield-alt text-lg"></i>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+
+            <!-- User Info Mini -->
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <div class="p-2 border-t border-blue-700 bg-blue-900">
+                    <div class="flex flex-col items-center space-y-2">
+                        <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                            @User.Identity.Name?[0].ToString().ToUpper()
+                        </div>
+                        <form asp-controller="Account" asp-action="Logout" method="post" class="w-full">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white p-2 rounded-lg text-sm transition-all duration-300 flex items-center justify-center" title="Logout">
+                                <i class="fas fa-sign-out-alt"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="p-2 border-t border-blue-700 bg-blue-900">
+                    <a href="/Account/Login" class="w-full bg-green-600 hover:bg-green-700 text-white p-2 rounded-lg transition-all duration-300 flex items-center justify-center" title="Login">
+                        <i class="fas fa-sign-in-alt"></i>
+                    </a>
+                </div>
+            }
+        </div>
+
+        <!-- Main Content Area -->
+        <div id="mainContent" class="flex-1 transition-all duration-300 ml-0 lg:ml-64">
+            <!-- Top Header -->
+            <header class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-40">
+                <div class="flex justify-between items-center px-6 py-4">
+                    <!-- Left: Menu Toggle & Breadcrumb -->
+                    <div class="flex items-center space-x-4">
+                        <!-- Mobile Menu Toggle -->
+                        <button id="mobileMenuToggle" class="lg:hidden p-2 rounded-lg bg-gray-100 hover:bg-gray-200 transition-colors">
+                            <i class="fas fa-bars text-gray-600"></i>
+                        </button>
+
+                        <!-- Breadcrumb or Page Title -->
+                        <div>
+                            <h1 class="text-2xl font-bold text-gray-800">@ViewData["Title"]</h1>
+                            <p class="text-gray-600 text-sm">@ViewData["Description"]</p>
+                        </div>
+                    </div>
+
+                    <!-- Right: User Info & Theme Toggle -->
+                    <div class="flex items-center space-x-4">
+                        <!-- Screen Size Indicator (for debugging) -->
+                        <div class="hidden sm:flex items-center space-x-2 text-sm text-gray-500">
+                            <span class="hidden lg:inline">Large</span>
+                            <span class="lg:hidden md:inline hidden">Medium</span>
+                            <span class="md:hidden">Small</span>
+                        </div>
+
+                        <!-- Theme Toggle -->
+                        <button id="themeToggle" class="p-2 rounded-lg bg-gray-100 hover:bg-gray-200 transition-colors">
+                            <i class="fas fa-moon text-gray-600"></i>
+                        </button>
+
+                        <!-- User Quick Info (for mobile) -->
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <div class="flex items-center space-x-3 lg:hidden">
+                                <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white text-sm font-bold">
+                                    @User.Identity.Name?[0].ToString().ToUpper()
+                                </div>
+                                <span class="text-sm font-medium text-gray-700">@User.Identity.Name</span>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <main class="p-6 min-h-screen bg-gray-50">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <!-- Enhanced Scripts -->
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script>
+        // Sidebar State Management
+        let sidebarCollapsed = localStorage.getItem('sidebarCollapsed') === 'true';
+        let mobileSidebarOpen = false;
+
+        // Initialize sidebar state - FIXED VERSION
+        function initializeSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const sidebarCollapsedEl = document.getElementById('sidebarCollapsed');
+            const mainContent = document.getElementById('mainContent');
+
+            // Always hide both initially, then show the correct one
+            sidebar.classList.add('hidden');
+            sidebarCollapsedEl.classList.add('hidden');
+
+            if (window.innerWidth >= 1024) {
+                // Desktop behavior
+                if (sidebarCollapsed) {
+                    sidebarCollapsedEl.classList.remove('hidden');
+                    mainContent.classList.remove('lg:ml-64');
+                    mainContent.classList.add('lg:ml-20');
+                } else {
+                    sidebar.classList.remove('hidden');
+                    mainContent.classList.remove('lg:ml-20');
+                    mainContent.classList.add('lg:ml-64');
+                }
+            } else {
+                // Mobile behavior - both hidden by default
+                sidebar.classList.add('-translate-x-full');
+                sidebarCollapsedEl.classList.add('-translate-x-full');
+                mainContent.classList.remove('lg:ml-64', 'lg:ml-20');
+                mainContent.classList.add('ml-0');
+            }
+
+            // Update toggle icons
+            updateToggleIcons();
+        }
+
+        function updateToggleIcons() {
+            const collapseToggle = document.getElementById('collapseToggle');
+            const expandToggle = document.getElementById('expandToggle');
+
+            if (collapseToggle) {
+                collapseToggle.querySelector('i').className = sidebarCollapsed ?
+                    'fas fa-chevron-right text-sm' : 'fas fa-chevron-left text-sm';
+            }
+            if (expandToggle) {
+                expandToggle.querySelector('i').className = 'fas fa-chevron-right text-sm';
+            }
+        }
+
+        // Toggle sidebar collapse (desktop only)
+        function toggleSidebar() {
+            if (window.innerWidth >= 1024) {
+                sidebarCollapsed = !sidebarCollapsed;
+                localStorage.setItem('sidebarCollapsed', sidebarCollapsed);
+                initializeSidebar();
+            }
+        }
+
+        // Mobile sidebar toggle - FIXED VERSION
+        function toggleMobileSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const sidebarCollapsedEl = document.getElementById('sidebarCollapsed');
+            const backdrop = document.getElementById('sidebarBackdrop');
+
+            if (sidebar.classList.contains('-translate-x-full')) {
+                // Open sidebar - show regular sidebar on mobile
+                sidebar.classList.remove('-translate-x-full', 'hidden');
+                sidebarCollapsedEl.classList.add('-translate-x-full', 'hidden');
+                backdrop.classList.remove('hidden');
+                mobileSidebarOpen = true;
+                document.body.style.overflow = 'hidden';
+            } else {
+                closeMobileSidebar();
+            }
+        }
+
+        // Close mobile sidebar
+        function closeMobileSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const sidebarCollapsedEl = document.getElementById('sidebarCollapsed');
+            const backdrop = document.getElementById('sidebarBackdrop');
+
+            sidebar.classList.add('-translate-x-full');
+            sidebarCollapsedEl.classList.add('-translate-x-full');
+            backdrop.classList.add('hidden');
+            mobileSidebarOpen = false;
+            document.body.style.overflow = '';
+        }
+
+        // Fix sidebar scrolling
+        function fixSidebarScrolling() {
+            const sidebarNavs = document.querySelectorAll('#sidebar nav, #sidebarCollapsed nav');
+            sidebarNavs.forEach(nav => {
+                if (nav) {
+                    nav.style.overflowY = 'auto';
+                    nav.style.maxHeight = 'calc(100vh - 200px)';
+                }
+            });
+        }
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeSidebar();
+            fixSidebarScrolling();
+
+            // Sidebar toggle buttons
+            document.getElementById('collapseToggle')?.addEventListener('click', toggleSidebar);
+            document.getElementById('expandToggle')?.addEventListener('click', toggleSidebar);
+
+            // Mobile menu toggle
+            document.getElementById('mobileMenuToggle')?.addEventListener('click', function(e) {
+                e.stopPropagation();
+                toggleMobileSidebar();
+            });
+
+            // Close sidebar button
+            document.getElementById('sidebarToggle')?.addEventListener('click', function(e) {
+                e.stopPropagation();
+                closeMobileSidebar();
+            });
+
+            // Backdrop click to close
+            document.getElementById('sidebarBackdrop')?.addEventListener('click', closeMobileSidebar);
+
+            // Theme Toggle
+            document.getElementById('themeToggle')?.addEventListener('click', function() {
+                const html = document.documentElement;
+                const theme = html.getAttribute('data-theme');
+                const newTheme = theme === 'dark' ? 'light' : 'dark';
+                html.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+
+                const icon = this.querySelector('i');
+                icon.className = newTheme === 'dark' ? 'fas fa-sun text-yellow-500' : 'fas fa-moon text-gray-600';
+            });
+
+            // Initialize theme
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+
+            const themeToggle = document.getElementById('themeToggle');
+            if (themeToggle) {
+                const icon = themeToggle.querySelector('i');
+                icon.className = savedTheme === 'dark' ? 'fas fa-sun text-yellow-500' : 'fas fa-moon text-gray-600';
+            }
+
+            // Auto-hide sidebar on mobile after navigation
+            document.querySelectorAll('.nav-sidebar-item').forEach(link => {
+                link.addEventListener('click', function() {
+                    if (window.innerWidth < 1024) {
+                        closeMobileSidebar();
+                    }
+                });
+            });
+
+            // Close sidebar when clicking on main content (mobile only)
+            document.getElementById('mainContent')?.addEventListener('click', function() {
+                if (window.innerWidth < 1024 && mobileSidebarOpen) {
+                    closeMobileSidebar();
+                }
+            });
+
+            // Keyboard shortcuts
+            document.addEventListener('keydown', function(e) {
+                // Ctrl + B to toggle sidebar (desktop only)
+                if (e.ctrlKey && e.key === 'b' && window.innerWidth >= 1024) {
+                    e.preventDefault();
+                    toggleSidebar();
+                }
+
+                // Escape to close mobile sidebar
+                if (e.key === 'Escape' && window.innerWidth < 1024 && mobileSidebarOpen) {
+                    closeMobileSidebar();
+                }
+            });
+        });
+
+        // Responsive behavior
+        window.addEventListener('resize', function() {
+            initializeSidebar();
+            fixSidebarScrolling();
+
+            if (window.innerWidth >= 1024) {
+                // Close mobile backdrop if open
+                document.getElementById('sidebarBackdrop').classList.add('hidden');
+                document.body.style.overflow = '';
+                mobileSidebarOpen = false;
+            }
+        });
+
+        // Prevent sidebar clicks from closing the sidebar
+        document.getElementById('sidebar')?.addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+
+        document.getElementById('sidebarCollapsed')?.addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
